@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment dan data rahasia
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+*.log
+
+# Editor dan sistem operasi
+.vscode/
+.DS_Store
+Thumbs.db

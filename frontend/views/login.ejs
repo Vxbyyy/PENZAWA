@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="description"
+        content="Login khusus petugas Penzawa untuk mengelola
+        informasi objek wakaf Kota Parepare."
+    >
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/login.css">
+    <script src="/js/login.js" defer></script>
+</head>
+
+<body class="admin-login-page">
+    <!-- Ikon SVG lokal, tanpa library atau CDN -->
+    <svg
+        class="al-svg-library"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        focusable="false"
+    >
+        <symbol id="al-arrow-left" viewBox="0 0 24 24">
+            <path d="M19 12H5m7-7-7 7 7 7"/>
+        </symbol>
+
+        <symbol id="al-building" viewBox="0 0 24 24">
+            <path d="m3 8 9-5 9 5M4 9h16M5 20h14M3 22h18"/>
+            <path d="M6 10v8m6-8v8m6-8v8"/>
+        </symbol>
+
+        <symbol id="al-user" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+        </symbol>
+
+        <symbol id="al-shield" viewBox="0 0 24 24">
+            <path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z"/>
+            <path d="m8.5 12 2.5 2.5 4.5-5"/>
+        </symbol>
+
+        <symbol id="al-lock" viewBox="0 0 24 24">
+            <rect x="5" y="10" width="14" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
+        </symbol>
+
+        <symbol id="al-eye" viewBox="0 0 24 24">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </symbol>
+
+        <symbol id="al-arrow-right" viewBox="0 0 24 24">
+            <path d="M5 12h14m-7-7 7 7-7 7"/>
+        </symbol>
+    </svg>
+
+    <a class="al-skip-link" href="#login-content">
+        Lewati ke formulir
+    </a>
+
+    <header class="al-header">
+        <div class="al-header-left">
+            <a
+                class="al-back-button"
+                href="/"
+                aria-label="Kembali ke beranda publik"
+            >
+                <svg class="al-icon" aria-hidden="true">
+                    <use href="#al-arrow-left"></use>
+                </svg>
+            </a>
+
+            <a class="al-brand" href="/" aria-label="SIPERA beranda">
+                <span class="al-brand-icon">
+                    <svg class="al-icon" aria-hidden="true">
+                        <use href="#al-building"></use>
+                    </svg>
+                </span>
+
+                <span>SIPERA</span>
+            </a>
+        </div>
+
+        <div class="al-header-right">
+            <span>LOGIN PETUGAS</span>
+
+            <span class="al-user-icon">
+                <svg class="al-icon" aria-hidden="true">
+                    <use href="#al-user"></use>
+                </svg>
+            </span>
+        </div>
+    </header>
+
+    <main id="login-content" class="al-main">
+        <section class="al-intro" aria-labelledby="login-heading">
+            <div class="al-security-mark">
+                <svg class="al-icon" aria-hidden="true">
+                    <use href="#al-shield"></use>
+                </svg>
+
+                <span class="al-mark-dot" aria-hidden="true"></span>
+            </div>
+
+            <span class="al-access-badge">
+                <span aria-hidden="true">●</span>
+                AKSES TERBATAS · PETUGAS PENZAWA
+            </span>
+
+            <h1 id="login-heading">Masuk Panel Admin</h1>
+
+            <p>
+                Akses khusus petugas Penyelenggara Zakat dan Wakaf
+                Kantor Kementerian Agama Kota Parepare.
+            </p>
+        </section>
+
+        <section class="al-form-card" aria-label="Form login petugas">
+            <% if (error) { %>
+                <div
+                    id="login-error"
+                    class="al-error"
+                    role="alert"
+                >
+                    <svg class="al-icon" aria-hidden="true">
+                        <use href="#al-shield"></use>
+                    </svg>
+
+                    <span><%= error %></span>
+                </div>
+            <% } %>
+
+            <form action="/login" method="post">
+                <input
+                    type="hidden"
+                    name="_csrf"
+                    value="<%= csrfToken %>"
+                >
+
+                <div class="al-field">
+                    <label for="username">Username Petugas</label>
+
+                    <div class="al-input-wrapper">
+                        <svg class="al-icon" aria-hidden="true">
+                            <use href="#al-user"></use>
+                        </svg>
+
+                        <input
+                            id="username"
+                            name="username"
+                            type="text"
+                            placeholder="Masukkan username yang terdaftar"
+                            autocomplete="username"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            maxlength="80"
+                            value="<%= username %>"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="al-field">
+                    <div class="al-label-row">
+                        <label for="password">Kata Sandi</label>
+
+                        <button
+                            id="forgot-password"
+                            class="al-text-button"
+                            type="button"
+                            aria-controls="password-help"
+                            aria-expanded="false"
+                        >
+                            Lupa kata sandi?
+                        </button>
+                    </div>
+
+                    <div class="al-input-wrapper al-password-wrapper">
+                        <svg class="al-icon" aria-hidden="true">
+                            <use href="#al-lock"></use>
+                        </svg>
+
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="Masukkan kata sandi akun"
+                            autocomplete="current-password"
+                            maxlength="200"
+                            required
+                        >
+
+                        <button
+                            id="toggle-password"
+                            class="al-toggle-password"
+                            type="button"
+                            aria-label="Tampilkan kata sandi"
+                            aria-controls="password"
+                            aria-pressed="false"
+                        >
+                            <svg class="al-icon" aria-hidden="true">
+                                <use href="#al-eye"></use>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p
+                        id="password-visibility"
+                        class="al-sr-only"
+                        aria-live="polite"
+                    ></p>
+
+                    <p id="password-help" class="al-help-box" hidden>
+                        Hubungi pengelola akun Penzawa untuk bantuan
+                        pemulihan akses. Jangan memberikan kata sandi
+                        Anda kepada orang lain.
+                    </p>
+                </div>
+
+                <div class="al-session-row">
+                    <span>Hanya untuk akun petugas yang aktif.</span>
+
+                    <span class="al-restricted-label">
+                        <svg class="al-icon" aria-hidden="true">
+                            <use href="#al-shield"></use>
+                        </svg>
+
+                        Akses terbatas
+                    </span>
+                </div>
+
+                <button class="al-submit-button" type="submit">
+                    <svg class="al-icon" aria-hidden="true">
+                        <use href="#al-lock"></use>
+                    </svg>
+
+                    <span>Masuk ke Dashboard Admin</span>
+
+                    <svg class="al-icon" aria-hidden="true">
+                        <use href="#al-arrow-right"></use>
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        <aside class="al-information">
+            <svg class="al-icon" aria-hidden="true">
+                <use href="#al-shield"></use>
+            </svg>
+
+            <p>
+                <strong>Tidak tersedia pendaftaran umum.</strong>
+                Akun hanya diberikan kepada petugas Penzawa yang
+                telah mendapat persetujuan pengelola akun.
+            </p>
+        </aside>
+
+        <section class="al-support" aria-label="Bantuan akses">
+            <p>
+                Kendala akses?
+                <span>Hubungi pengelola akun Penzawa.</span>
+            </p>
+
+            <a href="/">
+                <svg class="al-icon" aria-hidden="true">
+                    <use href="#al-arrow-left"></use>
+                </svg>
+
+                Kembali ke informasi publik
+            </a>
+        </section>
+    </main>
+
+    <footer class="al-footer">
+        <div>
+            <svg class="al-icon" aria-hidden="true">
+                <use href="#al-building"></use>
+            </svg>
+
+            <span>SIPERA · Kota Parepare</span>
+        </div>
+
+        <p>Panel pengelolaan informasi objek wakaf</p>
+    </footer>
+</body>
+</html>

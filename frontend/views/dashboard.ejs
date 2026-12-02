@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/dashboard.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#dashboard-content">
+        Lewati navigasi
+    </a>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+        <div class="page-container header-content">
+
+            <a class="brand" href="/admin">
+                <span class="brand-icon" aria-hidden="true">P</span>
+
+                <span>
+                    <strong>PENZAWA</strong>
+                    <small>Pengelolaan Data Wakaf</small>
+                </span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navigasi pengelola">
+                <a href="#ringkasan">Dashboard</a>
+                <a href="#data-wakaf">Data Wakaf</a>
+                <a href="/admin/profil">Profil</a>
+                <a href="/">Beranda Publik</a>
+            </nav>
+
+            <div class="header-account">
+                <span class="role-badge">Pengelola</span>
+
+                <form action="/logout" method="post">
+                    <input
+                        type="hidden"
+                        name="_csrf"
+                        value="<%= csrfToken %>"
+                    >
+
+                    <button class="logout-button" type="submit">
+                        Keluar
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </header>
+
+    <main id="dashboard-content" class="page-container">
+
+        <!-- IDENTITAS PENGELOLA -->
+        <section id="ringkasan" class="identity-panel">
+
+            <div class="identity-top">
+                <span class="mode-badge">
+                    DASHBOARD PENGELOLA
+                </span>
+
+                <span class="identity-region">
+                    KOTA PAREPARE
+                </span>
+            </div>
+
+            <div class="identity-main">
+
+                <span class="identity-avatar" aria-hidden="true">
+                    <%= user.nama.charAt(0).toUpperCase() %>
+                </span>
+
+                <div>
+                    <h1>Selamat Datang, <%= user.nama %></h1>
+
+                    <p>
+                        Pengelolaan Data Penyelenggaraan Zakat dan Wakaf
+                    </p>
+
+                    <span>
+                        Kantor Kementerian Agama Kota Parepare
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="identity-access">
+                <span>Anda masuk sebagai Pengelola Penzawa</span>
+                <a href="/admin/profil">Lihat profil akun →</a>
+            </div>
+
+        </section>
+
+        <!-- INFORMASI PENGEMBANGAN -->
+        <div class="development-notice">
+            <strong>Informasi pengembangan</strong>
+            <p>
+                Dashboard saat ini menggunakan data awal untuk
+                pengembangan tampilan. Integrasi pengelolaan data
+                dengan database akan dilanjutkan pada tahap berikutnya.
+            </p>
+        </div>
+
+        <!-- STATISTIK -->
+        <section class="stats-grid" aria-label="Ringkasan data wakaf">
+
+            <article class="stat-card">
+                <span>Total Data Masjid</span>
+                <strong>
+                    <%= formatAngka(statistik.semua) %>
+                </strong>
+                <small>Seluruh data terdaftar</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Masjid dengan AIW/APAIW</span>
+                <strong>
+                    <%= formatAngka(statistik.aiwAda) %>
+                </strong>
+                <small>Status AIW sudah ada</small>
+            </article>
+
+            <article class="stat-card">
+                <span>Perlu Verifikasi</span>
+                <strong>
+                    <%= formatAngka(statistik.perluVerifikasi) %>
+                </strong>
+                <small>Data membutuhkan pemeriksaan</small>
+            </article>
+
+        </section>
+
+        <!-- TAMBAH OBJEK WAKAF -->
+        <section class="add-section">
+
+            <a
+                href="/admin/wakaf/tambah"
+                class="add-button"
+            >
+                <span class="add-icon" aria-hidden="true">+</span>
+
+                <span class="add-copy">
+                    <strong>Tambah Objek Wakaf</strong>
+                    <small>
+                        Tambahkan data masjid atau objek wakaf baru
+                    </small>
+                </span>
+
+                <span class="add-arrow" aria-hidden="true">›</span>
+            </a>
+
+        </section>
+
+        <!-- DAFTAR OBJEK WAKAF -->
+        <section id="data-wakaf" class="data-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Daftar Objek Wakaf</h2>
+                    <span class="region-label">
+                        Data objek wakaf Kota Parepare
+                    </span>
+                </div>
+            </div>
+
+            <!-- PENCARIAN -->
+            <form
+                id="admin-search-form"
+                class="search-panel"
+                role="search"
+            >
+
+                <label class="sr-only" for="admin-search">
+                    Cari nama objek wakaf
+                </label>
+
+                <span class="search-icon" aria-hidden="true">⌕</span>
+
+                <input
+                    id="admin-search"
+                    type="search"
+                    placeholder="Cari nama masjid atau objek wakaf..."
+                    autocomplete="off"
+                >
+
+                <button type="submit">Cari</button>
+
+            </form>
+
+            <!-- FILTER -->
+            <div class="filter-row">
+
+                <div class="filter-group">
+                    <label for="filter-kelurahan">Kelurahan</label>
+
+                    <select id="filter-kelurahan" data-filter-field="kelurahan">
+                        <option value="">Semua Kelurahan</option>
+
+                        <% [...new Set(objekWakaf.map(o => o.kelurahan).filter(Boolean))].forEach(kelurahan => { %>
+                            <option value="<%= kelurahan %>">
+                                <%= kelurahan %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-kecamatan">Kecamatan</label>
+
+                    <select id="filter-kecamatan" data-filter-field="kecamatan">
+                        <option value="">Semua Kecamatan</option>
+
+                        <% [...new Set(objekWakaf.map(o => o.kecamatan).filter(Boolean))].forEach(kecamatan => { %>
+                            <option value="<%= kecamatan %>">
+                                <%= kecamatan %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-peruntukan">Peruntukan</label>
+
+                    <select id="filter-peruntukan" data-filter-field="peruntukan">
+                        <option value="">Semua Peruntukan</option>
+
+                        <% [...new Set(objekWakaf.map(o => o.peruntukan).filter(Boolean))].forEach(peruntukan => { %>
+                            <option value="<%= peruntukan %>">
+                                <%= peruntukan %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- JUDUL HASIL -->
+            <div class="section-heading">
+
+                <div>
+                    <h2>Data Terdaftar</h2>
+                    <span class="region-label">
+                        Informasi objek wakaf
+                    </span>
+                </div>
+
+                <button
+                    id="reset-search"
+                    class="text-button"
+                    type="button"
+                >
+                    Reset Filter
+                </button>
+
+            </div>
+
+            <p
+                id="search-result"
+                class="result-text"
+                aria-live="polite"
+            >
+                Menampilkan <%= objekWakaf.length %> objek wakaf.
+            </p>
+
+            <!-- KARTU OBJEK -->
+            <div class="object-list">
+
+                <% objekWakaf.forEach(objek => { %>
+
+                    <article
+                        class="object-card"
+                        data-object
+                        data-detail-url="/wakaf/<%= objek.id %>"
+                        data-search="<%= [
+                            objek.nama,
+                            objek.lokasi,
+                            objek.kelurahan,
+                            objek.kecamatan,
+                            objek.peruntukan,
+                            objek.nomorAiw,
+                            objek.nomorSertifikat
+                        ].filter(Boolean).join(' ') %>"
+                        data-kelurahan="<%= objek.kelurahan || '' %>"
+                        data-kecamatan="<%= objek.kecamatan || '' %>"
+                        data-peruntukan="<%= objek.peruntukan || '' %>"
+                        data-verifikasi="<%= (
+                            objek.statusAiw === 'Perlu Verifikasi' ||
+                            objek.statusSertifikat === 'Perlu Verifikasi'
+                        ) ? 'ya' : 'tidak' %>"
+                        data-aiw="<%= objek.statusAiw === 'Sudah Ada' ? 'ya' : 'tidak' %>"
+                    >
+
+                        <!-- FOTO DAN IDENTITAS -->
+                        <div class="object-summary">
+
+                            <div class="object-placeholder">
+                                <% if (objek.foto) { %>
+                                    <img
+                                        src="<%= objek.foto %>"
+                                        alt="Foto <%= objek.nama %>"
+                                    >
+                                <% } else { %>
+                                    <span aria-hidden="true">▥</span>
+                                <% } %>
+                            </div>
+
+                            <div class="object-title">
+
+                                <span class="category-tag">
+                                    <%= objek.peruntukan %>
+                                </span>
+
+                                <h3>
+                                    <a href="/wakaf/<%= objek.id %>">
+                                        <%= objek.nama %>
+                                    </a>
+                                </h3>
+
+                                <p><%= objek.lokasi %></p>
+
+                                <div class="object-meta">
+                                    <span>
+                                        Kel. <%= objek.kelurahan || '-' %>
+                                    </span>
+
+                                    <span>
+                                        Kec. <%= objek.kecamatan %>
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- INFORMASI OBJEK -->
+                        <div class="document-data">
+
+                            <div>
+                                <span>Luas Tanah</span>
+                                <strong>
+                                    <%= objek.luas === null
+                                        ? 'Belum tercatat'
+                                        : formatAngka(objek.luas) + ' m²' %>
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Nomor AIW/APAIW</span>
+                                <strong>
+                                    <%= objek.nomorAiw || 'Belum tercatat' %>
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <!-- STATUS -->
+                        <div class="status-grid">
+
+                            <div>
+                                <span>Status AIW/APAIW</span>
+                                <strong><%= objek.statusAiw %></strong>
+                            </div>
+
+                            <div>
+                                <span>Status Sertifikat</span>
+                                <strong><%= objek.statusSertifikat %></strong>
+                            </div>
+
+                        </div>
+
+                        <!-- CATATAN -->
+                        <details class="record-details">
+                            <summary>Catatan pencatatan</summary>
+                            <p><%= objek.catatan %></p>
+                        </details>
+
+                        <!-- AKSI -->
+                        <div class="card-actions">
+
+                            <a
+                                href="/admin/wakaf/<%= objek.id %>/edit"
+                                class="action-button edit-button"
+                                title="Edit data"
+                                aria-label="Edit <%= objek.nama %>"
+                            >
+                                <span aria-hidden="true">✎</span>
+                            </a>
+
+                            <form
+                                action="/admin/wakaf/<%= objek.id %>/hapus"
+                                method="post"
+                                class="delete-form"
+                                onsubmit="return confirm('Apakah Anda yakin ingin menghapus objek wakaf ini?')"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="_csrf"
+                                    value="<%= csrfToken %>"
+                                >
+
+                                <button
+                                    class="action-button delete-button"
+                                    type="submit"
+                                    title="Hapus data"
+                                    aria-label="Hapus <%= objek.nama %>"
+                                >
+                                    <span aria-hidden="true">×</span>
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+            <!-- DATA KOSONG -->
+            <div id="empty-state" class="empty-state" hidden>
+                <h3>Data tidak ditemukan</h3>
+                <p>
+                    Coba ubah kata kunci atau sesuaikan filter pencarian.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- CATATAN -->
+        <aside class="data-note">
+            <strong>Catatan administrasi</strong>
+
+            <p>
+                Data yang tercatat perlu dicocokkan dengan dokumen
+                asli. Isian kosong tidak otomatis berarti dokumen
+                belum tersedia.
+            </p>
+        </aside>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+        PENZAWA · Panel Pengelola Data Wakaf Kota Parepare
+    </footer>
+
+    <!-- NAVIGASI SELULER -->
+    <nav class="bottom-nav" aria-label="Navigasi seluler">
+
+        <a href="#ringkasan">
+            <span aria-hidden="true">▦</span>
+            Dashboard
+        </a>
+
+        <a href="#data-wakaf">
+            <span aria-hidden="true">▤</span>
+            Data Wakaf
+        </a>
+
+        <a href="/admin/profil">
+            <span aria-hidden="true">◎</span>
+            Profil
+        </a>
+
+        <a href="/">
+            <span aria-hidden="true">⌂</span>
+            Publik
+        </a>
+
+    </nav>
+
+</body>
+</html>

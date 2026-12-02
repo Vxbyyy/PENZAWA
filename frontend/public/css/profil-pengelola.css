@@ -1,0 +1,391 @@
+
+:root {
+    --primary: #075443;
+    --primary-dark: #043d30;
+    --light-green: #e8f7f1;
+    --text: #183e34;
+    --muted: #708078;
+    --border: #e5ebe8;
+    --background: #f7f7fd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+
+.navbar-sipera {
+    min-height: 72px;
+    padding: 12px clamp(18px, 5vw, 70px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    font-size: 24px;
+}
+
+.brand-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.user-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+}
+
+/* KONTEN */
+
+.profile-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 22px 35px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: #16906d;
+}
+
+.page-heading h1 {
+    margin: 0 0 7px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* KARTU PROFIL */
+
+.profile-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 3px 15px rgb(21 61 43 / 4%);
+}
+
+.profile-cover {
+    position: relative;
+    height: 145px;
+    background: linear-gradient(120deg, #075443, #0c795b);
+}
+
+.profile-avatar {
+    position: absolute;
+    left: 35px;
+    bottom: -42px;
+    width: 88px;
+    height: 88px;
+    display: grid;
+    place-items: center;
+    border: 5px solid white;
+    border-radius: 50%;
+    background: #e8f7f1;
+    color: var(--primary);
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.profile-content {
+    padding: 58px 35px 30px;
+}
+
+.profile-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.profile-label {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.profile-heading h2 {
+    margin: 7px 0 4px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.profile-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: var(--light-green);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-badge span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16a56f;
+}
+
+.profile-divider {
+    height: 1px;
+    margin: 27px 0;
+    background: var(--border);
+}
+
+.profile-content h3 {
+    margin: 0 0 18px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* INFORMASI AKUN */
+
+.information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.information-item {
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #fcfdfc;
+}
+
+.information-item span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.information-item strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.information-item .active-text {
+    color: var(--primary);
+}
+
+/* INFORMASI AKSES */
+
+.access-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid #d9eee5;
+    border-radius: 12px;
+    background: #edf7f3;
+}
+
+.access-icon {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-weight: 800;
+}
+
+.access-information strong {
+    font-size: 12px;
+}
+
+.access-information p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* TOMBOL */
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 11px 19px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-back:hover {
+    background: var(--primary-dark);
+    color: white;
+}
+
+/* FOOTER */
+
+.profile-footer {
+    padding: 27px 10px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE DASAR */
+
+@media (max-width: 600px) {
+    .navbar-sipera {
+        padding: 12px 15px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 21px;
+    }
+
+    .brand-subtitle {
+        font-size: 9px;
+    }
+
+    .navbar-right > span {
+        display: none;
+    }
+
+    .profile-container {
+        margin-top: 25px;
+        padding: 0 14px 25px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .profile-cover {
+        height: 115px;
+    }
+
+    .profile-avatar {
+        left: 20px;
+        width: 76px;
+        height: 76px;
+        bottom: -37px;
+        font-size: 29px;
+    }
+
+    .profile-content {
+        padding: 52px 19px 23px;
+    }
+
+    .profile-heading {
+        flex-direction: column;
+    }
+
+    .information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-actions {
+        justify-content: stretch;
+    }
+
+    .btn-back {
+        width: 100%;
+    }
+}
