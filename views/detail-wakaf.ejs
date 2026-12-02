@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detail Objek Wakaf | SIPERA</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS Detail Wakaf -->
+    <link rel="stylesheet" href="/css/detail-wakaf.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar-sipera">
+
+        <div class="brand">
+
+            <div class="brand-icon">۞</div>
+
+            <div>
+                SIPERA
+                <div class="navbar-label">
+                    Sistem Informasi Pengelolaan Wakaf
+                </div>
+            </div>
+
+        </div>
+
+        <span class="navbar-label">
+            DETAIL OBJEK WAKAF
+        </span>
+
+    </nav>
+
+
+    <main class="main-container">
+
+        <!-- =========================
+             TOMBOL KEMBALI
+        ========================== -->
+
+<a href="/#data-wakaf" class="back-button">
+    ← Kembali ke Daftar Objek Wakaf
+</a>
+
+
+        <!-- =========================
+             HERO / FOTO UTAMA
+        ========================== -->
+
+        <section class="hero-card">
+
+            <div class="hero-image">
+
+                <img
+                    src="<%= data.foto || '/images/masjid.jpg' %>"
+                    alt="<%= data.namaObjek %>"
+                >
+
+                <div class="hero-overlay"></div>
+
+                <div class="hero-content">
+
+                    <span class="status-label">
+                        ● <%= data.status || 'Objek Wakaf' %>
+                    </span>
+
+                    <h1>
+                        <%= data.namaObjek %>
+                    </h1>
+
+                    <div class="hero-location">
+                        📍 <%= data.lokasi %>,
+                        Kelurahan <%= data.kelurahan %>,
+                        <%= data.kecamatan %>,
+                        <%= data.kota %>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RINGKASAN INFORMASI -->
+
+            <div class="stat-row">
+
+                <div class="stat-item">
+
+                    <div class="stat-label">
+                        Luas Tanah
+                    </div>
+
+                    <div class="stat-value">
+                        <%= data.luasTanah %>
+                        <small>m²</small>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-item">
+
+                    <div class="stat-label">
+                        Kecamatan
+                    </div>
+
+                    <div class="stat-value">
+                        <%= data.kecamatan %>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-item">
+
+                    <div class="stat-label">
+                        Kota
+                    </div>
+
+                    <div class="stat-value">
+                        <%= data.kota %>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PERUNTUKAN TANAH WAKAF
+        ========================== -->
+
+        <section class="content-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2 class="section-title">
+                        Peruntukan Tanah Wakaf
+                    </h2>
+
+                    <div class="section-subtitle">
+                        Informasi penggunaan dan pemanfaatan objek wakaf
+                    </div>
+
+                </div>
+
+                <div class="section-icon">♧</div>
+
+            </div>
+
+
+            <div class="purpose-list">
+
+                <% (data.peruntukan || []).forEach(item => { %>
+
+                    <span class="purpose-badge">
+                        <%= item %>
+                    </span>
+
+                <% }) %>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             INFORMASI OBJEK WAKAF
+        ========================== -->
+
+        <section class="content-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2 class="section-title">
+                        Informasi Objek Wakaf
+                    </h2>
+
+                    <div class="section-subtitle">
+                        Identitas dan lokasi administrasi tanah wakaf
+                    </div>
+
+                </div>
+
+                <div class="section-icon">⌖</div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+
+                <!-- NAMA OBJEK -->
+
+                <div class="info-item full">
+
+                    <div class="info-label">
+                        Nama Objek Wakaf
+                    </div>
+
+                    <div class="info-value">
+                        <%= data.namaObjek %>
+                    </div>
+
+                </div>
+
+
+                <!-- KOTA -->
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Kota / Kabupaten
+                    </div>
+
+                    <div class="info-value">
+                        <%= data.kota %>
+                    </div>
+
+                </div>
+
+
+                <!-- KECAMATAN -->
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Kecamatan
+                    </div>
+
+                    <div class="info-value">
+                        <%= data.kecamatan %>
+                    </div>
+
+                </div>
+
+
+                <!-- KELURAHAN -->
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Kelurahan / Desa
+                    </div>
+
+                    <div class="info-value">
+                        <%= data.kelurahan %>
+                    </div>
+
+                </div>
+
+
+                <!-- LUAS TANAH -->
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Luas Tanah
+                    </div>
+
+                    <div class="info-value">
+                        <%= data.luasTanah %> m²
+                    </div>
+
+                </div>
+
+
+                <!-- ALAMAT LENGKAP -->
+
+                <div class="info-item full">
+
+                    <div class="info-label">
+                        Alamat / Lokasi Lengkap
+                    </div>
+
+                    <div class="info-value">
+                        <%= data.lokasi %>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GOOGLE MAPS -->
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent([data.lokasi, data.kelurahan, data.kecamatan, data.kota].join(', ')) %>"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-button"
+            >
+
+                📍 Buka Lokasi di Google Maps ↗
+
+            </a>
+
+        </section>
+
+
+        <!-- =========================
+             LEGALITAS DAN SERTIFIKAT
+        ========================== -->
+
+        <section class="content-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2 class="section-title">
+                        Dokumen Legalitas & Sertifikat
+                    </h2>
+
+                    <div class="section-subtitle">
+                        Informasi dokumen administrasi tanah wakaf
+                    </div>
+
+                </div>
+
+                <div class="section-icon">♧</div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+
+                <!-- SERTIFIKAT -->
+
+                <div class="info-item full">
+
+                    <div class="info-label">
+                        Nomor Sertifikat Tanah Wakaf
+                    </div>
+
+                    <div class="info-value">
+                        <%= data.nomorSertifikat || 'Belum tersedia' %>
+                    </div>
+
+                    <div class="info-description">
+                        <%= data.statusSertifikat || 'Status sertifikat belum diisi' %>
+                    </div>
+
+                </div>
+
+
+                <!-- JENIS AKTA -->
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Jenis Akta Wakaf
+                    </div>
+
+                    <div class="info-value">
+                        <%= data.jenisAkta || 'Belum tersedia' %>
+                    </div>
+
+                </div>
+
+
+                <!-- NOMOR AIW / APAIW -->
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Nomor AIW / APAIW
+                    </div>
+
+                    <div class="info-value">
+                        <%= data.nomorAkta || 'Belum tersedia' %>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             GALERI FOTO
+        ========================== -->
+
+        <section class="content-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2 class="section-title">
+                        Galeri Foto Objek Wakaf
+                    </h2>
+
+                    <div class="section-subtitle">
+                        Dokumentasi kondisi fisik objek tanah wakaf
+                    </div>
+
+                </div>
+
+                <div class="section-icon">▧</div>
+
+            </div>
+
+
+            <div class="gallery-grid">
+
+                <% (data.galeri || []).forEach(foto => { %>
+
+                    <img
+                        src="<%= foto %>"
+                        alt="Dokumentasi objek wakaf"
+                        class="gallery-image"
+                        loading="lazy"
+                    >
+
+                <% }) %>
+
+            </div>
+
+
+            <% if (!data.galeri || data.galeri.length === 0) { %>
+
+                <p class="text-muted small mb-0">
+                    Belum ada dokumentasi foto tambahan.
+                </p>
+
+            <% } %>
+
+        </section>
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+
+        <footer class="footer">
+
+            SIPERA - Sistem Informasi Pengelolaan Wakaf
+
+            <br>
+
+            Kantor Kementerian Agama Kota Parepare
+
+        </footer>
+
+    </main>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Objek Wakaf | SIPERA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/tambah-wakaf.css">
+    <link rel="stylesheet" href="/css/edit-wakaf.css">
+</head>
+
+<body>
+
+<%
+    const data = typeof objek !== 'undefined' ? objek : {};
+    const daftarPeruntukan = Array.isArray(data.peruntukan)
+        ? data.peruntukan
+        : (data.peruntukan || '').split(',').map(item => item.trim()).filter(Boolean);
+%>
+
+<nav class="navbar-sipera">
+    <div class="brand">
+        <div class="brand-icon">۞</div>
+        <div>
+            SIPERA
+            <div class="brand-subtitle">Sistem Informasi Pengelolaan Wakaf</div>
+        </div>
+    </div>
+
+    <div class="navbar-right">
+        <span>Panel Pengelola</span>
+        <div class="user-icon">P</div>
+    </div>
+</nav>
+
+<main class="main-container">
+
+    <div class="page-header">
+        <div>
+            <a href="/admin" class="back-link">
+                ← Kembali ke Dashboard
+            </a>
+
+            <h1>Edit Objek Wakaf</h1>
+
+            <p>
+                Perbarui informasi objek wakaf sesuai dokumen dan kondisi sebenarnya.
+            </p>
+        </div>
+
+        <span class="page-badge">
+            <span></span> Formulir Perubahan Data
+        </span>
+    </div>
+
+    <div class="info-notice">
+        <div class="notice-icon">i</div>
+        <div>
+            <strong>Petunjuk pengeditan</strong>
+            <p>
+                Periksa kembali informasi sebelum menyimpan perubahan.
+                Kolom bertanda <span class="required">*</span> wajib diisi.
+            </p>
+        </div>
+    </div>
+
+    <form id="formEditWakaf" enctype="multipart/form-data">
+
+        <input type="hidden" name="id" value="<%= data.id || '' %>">
+
+        <!-- 01 IDENTITAS -->
+        <section class="form-card">
+            <div class="form-section-header">
+                <div class="section-number">01</div>
+                <div>
+                    <h2>Identitas Objek Wakaf</h2>
+                    <p>Informasi dasar mengenai objek tanah atau bangunan wakaf.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nama Objek Wakaf <span class="required">*</span></label>
+                    <input type="text" name="namaObjek"
+                        value="<%= data.namaObjek || data.nama_objek || '' %>"
+                        placeholder="Nama objek wakaf" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Jenis Objek Wakaf <span class="required">*</span></label>
+                    <select name="jenisObjek" required>
+                        <option value="">Pilih jenis objek</option>
+                        <% ['Masjid','Musala','Sekolah','Pesantren','Tanah Kosong','Pemakaman','Fasilitas Sosial','Lainnya'].forEach(item => { %>
+                            <option value="<%= item %>" <%= data.jenisObjek === item ? 'selected' : '' %>>
+                                <%= item %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Deskripsi Objek Wakaf</label>
+                    <textarea name="deskripsi" rows="3"
+                        placeholder="Keterangan tambahan"><%= data.deskripsi || data.keterangan || '' %></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 LOKASI -->
+        <section class="form-card">
+            <div class="form-section-header">
+                <div class="section-number">02</div>
+                <div>
+                    <h2>Lokasi dan Alamat</h2>
+                    <p>Informasi wilayah administratif dan lokasi objek wakaf.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Provinsi <span class="required">*</span></label>
+                    <input type="text" name="provinsi"
+                        value="<%= data.provinsi || 'Sulawesi Selatan' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Kota / Kabupaten <span class="required">*</span></label>
+                    <input type="text" name="kota"
+                        value="<%= data.kota || 'Kota Parepare' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Kecamatan <span class="required">*</span></label>
+                    <input type="text" name="kecamatan"
+                        value="<%= data.kecamatan || '' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Kelurahan / Desa <span class="required">*</span></label>
+                    <input type="text" name="kelurahan"
+                        value="<%= data.kelurahan || '' %>" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Alamat Lengkap <span class="required">*</span></label>
+                    <textarea name="lokasi" rows="3" required><%= data.lokasi || '' %></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Latitude</label>
+                    <input type="number" step="any" name="latitude"
+                        value="<%= data.latitude || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label>Longitude</label>
+                    <input type="number" step="any" name="longitude"
+                        value="<%= data.longitude || '' %>">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Link Google Maps</label>
+                    <input type="url" name="linkMaps"
+                        value="<%= data.linkMaps || '' %>"
+                        placeholder="https://maps.google.com/...">
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 TANAH DAN PERUNTUKAN -->
+        <section class="form-card">
+            <div class="form-section-header">
+                <div class="section-number">03</div>
+                <div>
+                    <h2>Informasi Tanah dan Peruntukan</h2>
+                    <p>Informasi luas tanah serta tujuan penggunaan wakaf.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Luas Tanah <span class="required">*</span></label>
+                    <div class="input-unit">
+                        <input type="number" name="luasTanah" min="0" step="0.01"
+                            value="<%= data.luasTanah || data.luas_tanah || '' %>" required>
+                        <span>m²</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Status Penggunaan</label>
+                    <select name="statusPenggunaan">
+                        <option value="">Pilih status penggunaan</option>
+                        <% ['Sudah Digunakan','Belum Digunakan','Dalam Pembangunan'].forEach(item => { %>
+                            <option value="<%= item %>" <%= data.statusPenggunaan === item ? 'selected' : '' %>>
+                                <%= item %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Peruntukan Wakaf <span class="required">*</span></label>
+                    <p class="field-description">Pilih satu atau lebih peruntukan objek wakaf.</p>
+
+                    <div class="checkbox-grid">
+                        <% ['Ibadah','Pendidikan','Kesehatan','Sosial','Ekonomi','Pemakaman','Produktif','Lainnya'].forEach(item => { %>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="peruntukan[]" value="<%= item %>"
+                                    <%= daftarPeruntukan.includes(item) ? 'checked' : '' %>>
+                                <span><%= item === 'Produktif' ? 'Usaha Produktif' : item %></span>
+                            </label>
+                        <% }) %>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 LEGALITAS -->
+        <section class="form-card">
+            <div class="form-section-header">
+                <div class="section-number">04</div>
+                <div>
+                    <h2>Dokumen Legalitas dan Sertifikat</h2>
+                    <p>Informasi akta ikrar wakaf dan sertifikat tanah wakaf.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Jenis Akta Wakaf</label>
+                    <select name="jenisAkta">
+                        <option value="">Pilih jenis akta</option>
+                        <% ['AIW','APAIW','Belum Ada'].forEach(item => { %>
+                            <option value="<%= item %>" <%= data.jenisAkta === item ? 'selected' : '' %>>
+                                <%= item %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor AIW / APAIW</label>
+                    <input type="text" name="nomorAkta"
+                        value="<%= data.nomorAkta || data.nomor_aiw || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Akta</label>
+                    <input type="date" name="tanggalAkta"
+                        value="<%= data.tanggalAkta || data.tanggal_aiw || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor Sertifikat Tanah Wakaf</label>
+                    <input type="text" name="nomorSertifikat"
+                        value="<%= data.nomorSertifikat || data.nomor_sertifikat || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label>Status Sertifikat</label>
+                    <select name="statusSertifikat">
+                        <option value="">Pilih status sertifikat</option>
+                        <option value="Sudah Bersertifikat"
+                            <%= ['Sudah Bersertifikat','Sudah Ada'].includes(data.statusSertifikat || data.status_sertifikat) ? 'selected' : '' %>>
+                            Sudah Bersertifikat
+                        </option>
+                        <option value="Dalam Proses"
+                            <%= data.statusSertifikat === 'Dalam Proses' || data.status_sertifikat === 'Dalam Proses' ? 'selected' : '' %>>
+                            Dalam Proses
+                        </option>
+                        <option value="Belum Bersertifikat"
+                            <%= ['Belum Bersertifikat','Belum Ada'].includes(data.statusSertifikat || data.status_sertifikat) ? 'selected' : '' %>>
+                            Belum Bersertifikat
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Wakif</label>
+                    <input type="text" name="namaWakif"
+                        value="<%= data.namaWakif || data.nama_wakif || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Nazhir</label>
+                    <input type="text" name="namaNazhir"
+                        value="<%= data.namaNazhir || data.nama_nazhir || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label>Nama PPAIW</label>
+                    <input type="text" name="namaPPAIW"
+                        value="<%= data.namaPPAIW || '' %>">
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 FOTO -->
+        <section class="form-card">
+            <div class="form-section-header">
+                <div class="section-number">05</div>
+                <div>
+                    <h2>Foto dan Dokumentasi</h2>
+                    <p>Periksa foto yang tersedia atau unggah foto pengganti.</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Foto Utama Saat Ini</label>
+
+                <% if (data.foto) { %>
+                    <div class="current-photo">
+                        <img src="<%= data.foto %>" alt="Foto utama objek wakaf">
+                    </div>
+                <% } else { %>
+                    <p class="no-photo">Belum ada foto utama yang tersimpan.</p>
+                <% } %>
+
+                <label>Ganti Foto Utama</label>
+                <div class="upload-area">
+                    <input type="file" name="fotoUtama" id="fotoUtama"
+                        accept="image/jpeg,image/png,image/webp">
+                    <div class="upload-content">
+                        <div class="upload-icon">↑</div>
+                        <strong>Klik untuk memilih foto baru</strong>
+                        <p>Format JPG, PNG, atau WEBP</p>
+                    </div>
+                </div>
+                <div id="previewUtama" class="preview-container"></div>
+            </div>
+
+            <div class="form-group mt-4">
+                <label>Galeri Foto Saat Ini</label>
+
+                <% if (Array.isArray(data.galeri) && data.galeri.length) { %>
+                    <div class="current-gallery">
+                        <% data.galeri.forEach(foto => { %>
+                            <img src="<%= foto %>" alt="Dokumentasi objek wakaf">
+                        <% }) %>
+                    </div>
+                <% } else { %>
+                    <p class="no-photo">Belum ada foto galeri yang tersimpan.</p>
+                <% } %>
+
+                <label>Tambah Foto Galeri</label>
+                <div class="upload-area">
+                    <input type="file" name="galeri[]" id="galeri"
+                        accept="image/jpeg,image/png,image/webp" multiple>
+                    <div class="upload-content">
+                        <div class="upload-icon">+</div>
+                        <strong>Pilih beberapa foto sekaligus</strong>
+                        <p>Foto tampak depan, dalam, dan lingkungan objek.</p>
+                    </div>
+                </div>
+                <div id="previewGaleri" class="preview-container"></div>
+            </div>
+        </section>
+
+        <div class="form-actions">
+            <a href="/admin" class="btn-cancel">Batal</a>
+            <button type="reset" class="btn-reset">Reset Formulir</button>
+            <button type="submit" class="btn-save" id="btnSimpan">
+                Simpan Perubahan →
+            </button>
+        </div>
+
+    </form>
+
+    <footer class="footer">
+        SIPERA - Sistem Informasi Pengelolaan Wakaf
+        <br>
+        Kantor Kementerian Agama Kota Parepare
+    </footer>
+
+</main>
+
+<script src="/js/edit-wakaf.js"></script>
+</body>
+</html>

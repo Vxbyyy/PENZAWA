@@ -1,0 +1,53 @@
+
+/* =========================================
+   HALAMAN EDIT OBJEK WAKAF
+========================================= */
+
+.current-photo {
+    margin: 10px 0 18px;
+}
+
+.current-photo img {
+    width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.current-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0 18px;
+}
+
+.current-gallery img {
+    width: 120px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.no-photo {
+    margin: 10px 0 18px;
+    padding: 13px 15px;
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    background: #fafcfb;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.current-photo img,
+.current-gallery img {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .current-photo img {
+        width: 100%;
+        max-width: 280px;
+    }
+}
