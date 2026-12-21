@@ -1,391 +1,849 @@
 
+/* =========================================
+   DASAR DAN PENGATURAN WARNA
+========================================= */
+
 :root {
-    --primary: #075443;
-    --primary-dark: #043d30;
-    --light-green: #e8f7f1;
-    --text: #183e34;
-    --muted: #708078;
-    --border: #e5ebe8;
-    --background: #f7f7fd;
+    --green: #075443;
+    --dark: #043c30;
+    --mint: #cef8e8;
+    --background: #f7f7fc;
+    --white: #ffffff;
+    --text: #173f35;
+    --muted: #6a7b74;
+    --border: #e7ece9;
+    --shadow: 0 4px 18px rgb(20 65 47 / 5%);
+    --danger: #b42332;
 }
 
 * {
     box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-    background: var(--background);
+    background:
+        radial-gradient(circle at 90% 5%, #dff8ee 0, transparent 380px),
+        var(--background);
     color: var(--text);
-    font-size: 14px;
+    font-size: 19px;
     line-height: 1.6;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 a {
+    color: inherit;
     text-decoration: none;
 }
 
-/* NAVBAR */
+button,
+input {
+    font: inherit;
+}
 
-.navbar-sipera {
-    min-height: 72px;
-    padding: 12px clamp(18px, 5vw, 70px);
+/* =========================================
+   HEADER
+========================================= */
+
+.profile-header {
+    min-height: 115px;
+    padding: 15px clamp(30px, 6vw, 110px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
-    background: white;
+    gap: 20px;
+    background: rgb(250 250 255 / 96%);
     border-bottom: 1px solid var(--border);
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    color: var(--primary);
-    font-size: 21px;
-    font-weight: 800;
+    gap: 12px;
+    flex-shrink: 0;
 }
 
-.brand-icon {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--primary);
-    color: white;
-    font-size: 24px;
+.brand-logo {
+    display: block;
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
 }
 
-.brand-subtitle {
+.brand-text strong,
+.brand-text small {
+    display: block;
+}
+
+.brand-text strong {
+    color: var(--green);
+    font-size: 31px;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+.brand-text small {
     color: var(--muted);
-    font-size: 11px;
-    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.3;
 }
 
-.navbar-right {
+.header-account {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 18px;
 }
 
 .user-icon {
-    width: 38px;
-    height: 38px;
     display: grid;
     place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
     border-radius: 50%;
-    background: var(--primary);
+    background: var(--green);
     color: white;
+    font-size: 23px;
     font-weight: 700;
 }
 
-/* KONTEN */
+/* =========================================
+   KONTEN UTAMA
+========================================= */
 
 .profile-container {
     width: 100%;
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 0 22px 35px;
+    max-width: 1250px;
+    margin: 25px auto 0;
+    padding: 0 30px;
 }
 
 .page-heading {
-    margin-bottom: 25px;
-}
-
-.back-link {
-    display: inline-block;
     margin-bottom: 18px;
-    color: var(--primary);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.back-link:hover {
-    color: #16906d;
 }
 
 .page-heading h1 {
-    margin: 0 0 7px;
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    margin: 0 0 5px;
+    font-size: 32px;
+    line-height: 1.2;
 }
 
 .page-heading p {
     margin: 0;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 17px;
+    line-height: 1.5;
 }
 
-/* KARTU PROFIL */
+/* =========================================
+   KARTU PROFIL
+========================================= */
 
 .profile-card {
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 17px;
-    background: white;
-    box-shadow: 0 3px 15px rgb(21 61 43 / 4%);
+    background: var(--white);
+    box-shadow: var(--shadow);
 }
 
 .profile-cover {
-    position: relative;
-    height: 145px;
-    background: linear-gradient(120deg, #075443, #0c795b);
-}
-
-.profile-avatar {
-    position: absolute;
-    left: 35px;
-    bottom: -42px;
-    width: 88px;
-    height: 88px;
-    display: grid;
-    place-items: center;
-    border: 5px solid white;
-    border-radius: 50%;
-    background: #e8f7f1;
-    color: var(--primary);
-    font-size: 35px;
-    font-weight: 800;
+    height: 100px;
+    background:
+        radial-gradient(circle at 85% 20%, #16785a, transparent 42%),
+        linear-gradient(120deg, var(--dark), var(--green));
 }
 
 .profile-content {
-    padding: 58px 35px 30px;
+    padding: 20px 28px 25px;
+}
+
+/* =========================================
+   FOTO DAN IDENTITAS
+========================================= */
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: -65px;
+}
+
+.avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 135px;
+    text-align: center;
+}
+
+.profile-avatar {
+    display: grid;
+    place-items: center;
+    width: 105px;
+    height: 105px;
+    overflow: hidden;
+    border: 5px solid white;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 45px;
+    font-weight: 700;
+    box-shadow: 0 3px 14px rgb(0 0 0 / 10%);
+}
+
+.profile-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-avatar img[hidden],
+.profile-avatar span[hidden] {
+    display: none;
+}
+
+.change-photo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 35px;
+    margin-top: 9px;
+    padding: 6px 13px;
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    background: white;
+    color: var(--green);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.change-photo-button:hover {
+    background: var(--green);
+    color: white;
+}
+
+.photo-hint {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.photo-error {
+    min-height: 0;
+    margin: 4px 0 0;
+    color: var(--danger);
+    font-size: 13px;
 }
 
 .profile-heading {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
+    min-width: 0;
+    padding-top: 42px;
 }
 
 .profile-label {
-    color: var(--primary);
-    font-size: 10px;
+    color: var(--green);
+    font-size: 14px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 .profile-heading h2 {
-    margin: 7px 0 4px;
-    font-size: 21px;
+    margin: 5px 0;
+    font-size: 28px;
     font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
 .profile-heading p {
-    margin: 0;
+    margin: 0 0 10px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 17px;
+    line-height: 1.4;
 }
 
 .status-badge {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 12px;
-    border-radius: 30px;
-    background: var(--light-green);
-    color: var(--primary);
-    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 25px;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 14px;
     font-weight: 700;
-    white-space: nowrap;
 }
 
 .status-badge span {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #16a56f;
 }
 
+/* =========================================
+   NOTIFIKASI
+========================================= */
+
+.profile-message {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-radius: 9px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.success-message {
+    border: 1px solid #b8e5d0;
+    background: #edf9f2;
+    color: #17633f;
+}
+
+.error-message {
+    border: 1px solid #f2c5c9;
+    background: #fff1f2;
+    color: #a51d2d;
+}
+
+/* =========================================
+   PEMISAH DAN JUDUL BAGIAN
+========================================= */
+
 .profile-divider {
     height: 1px;
-    margin: 27px 0;
+    margin: 20px 0;
     background: var(--border);
 }
 
-.profile-content h3 {
-    margin: 0 0 18px;
-    font-size: 15px;
-    font-weight: 800;
+.section-heading {
+    margin-bottom: 13px;
 }
 
-/* INFORMASI AKUN */
+.section-heading h3 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* =========================================
+   INFORMASI AKUN
+========================================= */
 
 .information-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
+    gap: 12px;
 }
 
 .information-item {
     min-width: 0;
-    padding: 17px;
+    padding: 13px 16px;
     border: 1px solid var(--border);
-    border-radius: 11px;
+    border-radius: 10px;
     background: #fcfdfc;
 }
 
+.information-item label,
 .information-item span {
     display: block;
-    margin-bottom: 7px;
+    margin-bottom: 4px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 14px;
+    line-height: 1.3;
 }
 
 .information-item strong {
     display: block;
     overflow-wrap: anywhere;
     color: var(--text);
-    font-size: 13px;
+    font-size: 17px;
+    line-height: 1.4;
     font-weight: 700;
 }
 
-.information-item .active-text {
-    color: var(--primary);
+.information-item input {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    padding: 9px 12px;
+    border: 1px solid #dce5e0;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    font-size: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* INFORMASI AKSES */
+.information-item input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgb(7 84 67 / 10%);
+}
+
+.information-item input:disabled {
+    background: #f5f7f6;
+    cursor: not-allowed;
+}
+
+.information-item .active-text {
+    color: var(--green);
+}
+
+/* =========================================
+   TOMBOL AKSI PROFIL
+========================================= */
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.profile-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-back,
+.btn-edit,
+.btn-cancel,
+.btn-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 9px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Tombol kembali */
+
+.btn-back {
+    background: var(--green);
+    color: white;
+}
+
+.btn-back:hover {
+    background: var(--dark);
+}
+
+/* Tombol edit */
+
+.btn-edit {
+    border-color: var(--green);
+    background: var(--green);
+    color: white;
+}
+
+.btn-edit:hover {
+    background: var(--dark);
+}
+
+/* Tombol batal */
+
+.btn-cancel {
+    border-color: #dce5e0;
+    background: #f2f5f3;
+    color: var(--text);
+}
+
+.btn-cancel:hover {
+    background: #e5ece8;
+}
+
+/* Tombol simpan */
+
+.btn-save {
+    border-color: var(--green);
+    background: var(--green);
+    color: white;
+}
+
+.btn-save:hover {
+    border-color: var(--dark);
+    background: var(--dark);
+}
+
+.btn-save:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   INFORMASI HAK AKSES
+========================================= */
 
 .access-information {
     display: flex;
     align-items: flex-start;
-    gap: 13px;
-    padding: 17px;
+    gap: 12px;
+    padding: 14px 16px;
     border: 1px solid #d9eee5;
-    border-radius: 12px;
+    border-radius: 10px;
     background: #edf7f3;
 }
 
 .access-icon {
-    width: 27px;
-    height: 27px;
-    flex-shrink: 0;
     display: grid;
     place-items: center;
+    width: 31px;
+    height: 31px;
+    flex-shrink: 0;
     border-radius: 50%;
-    background: var(--primary);
+    background: var(--green);
     color: white;
+    font-size: 17px;
     font-weight: 800;
 }
 
 .access-information strong {
-    font-size: 12px;
+    font-size: 16px;
+    line-height: 1.4;
 }
 
 .access-information p {
-    margin: 5px 0 0;
+    margin: 4px 0 0;
     color: var(--muted);
-    font-size: 11px;
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-/* TOMBOL */
-
-.profile-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 25px;
-}
-
-.btn-back {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 11px 19px;
-    border-radius: 9px;
-    background: var(--primary);
-    color: white;
-    font-size: 12px;
-    font-weight: 700;
-    transition: .2s;
-}
-
-.btn-back:hover {
-    background: var(--primary-dark);
-    color: white;
-}
-
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 .profile-footer {
-    padding: 27px 10px;
+    padding: 18px 10px;
     color: var(--muted);
     text-align: center;
-    font-size: 11px;
-    line-height: 1.8;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-/* RESPONSIVE DASAR */
+.profile-footer strong {
+    color: var(--green);
+}
 
-@media (max-width: 600px) {
-    .navbar-sipera {
-        padding: 12px 15px;
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+    .profile-header {
+        min-height: 100px;
+        padding-inline: 30px;
     }
 
-    .brand {
-        font-size: 18px;
+    .brand-logo {
+        width: 52px;
+        height: 52px;
     }
 
-    .brand-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 21px;
+    .brand-text strong {
+        font-size: 27px;
     }
 
-    .brand-subtitle {
-        font-size: 9px;
+    .brand-text small {
+        font-size: 15px;
     }
 
-    .navbar-right > span {
-        display: none;
+    .header-account {
+        font-size: 16px;
     }
 
     .profile-container {
-        margin-top: 25px;
-        padding: 0 14px 25px;
+        padding-inline: 25px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE HP
+========================================= */
+
+@media (max-width: 767px) {
+    body {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .profile-header {
+        min-height: 75px;
+        padding: 10px 16px;
+        gap: 8px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-text strong {
+        font-size: 20px;
+    }
+
+    .brand-text small {
+        font-size: 11px;
+    }
+
+    .header-account {
+        gap: 7px;
+        font-size: 12px;
+    }
+
+    .user-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+    .profile-container {
+        margin-top: 20px;
+        padding: 0 15px 20px;
+    }
+
+    .page-heading {
+        margin-bottom: 15px;
     }
 
     .page-heading h1 {
-        font-size: 23px;
+        font-size: 26px;
+    }
+
+    .page-heading p {
+        font-size: 14px;
+    }
+
+    .profile-card {
+        border-radius: 14px;
     }
 
     .profile-cover {
-        height: 115px;
-    }
-
-    .profile-avatar {
-        left: 20px;
-        width: 76px;
-        height: 76px;
-        bottom: -37px;
-        font-size: 29px;
+        height: 100px;
     }
 
     .profile-content {
-        padding: 52px 19px 23px;
+        padding: 18px 15px 20px;
+    }
+
+    .profile-top {
+        align-items: center;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: -68px;
+    }
+
+    .avatar-section {
+        width: 100%;
+    }
+
+    .profile-avatar {
+        width: 108px;
+        height: 108px;
+        font-size: 45px;
+    }
+
+    .change-photo-button {
+        min-height: 35px;
+        margin-top: 8px;
+        padding: 6px 13px;
+        font-size: 14px;
     }
 
     .profile-heading {
-        flex-direction: column;
+        width: 100%;
+        padding-top: 5px;
+        text-align: center;
+    }
+
+    .profile-label {
+        font-size: 12px;
+    }
+
+    .profile-heading h2 {
+        margin: 5px 0;
+        font-size: 23px;
+    }
+
+    .profile-heading p {
+        margin-bottom: 9px;
+        font-size: 14px;
+    }
+
+    .status-badge {
+        padding: 5px 11px;
+        font-size: 12px;
+    }
+
+    .profile-divider {
+        margin: 18px 0;
+    }
+
+    .section-heading h3 {
+        font-size: 19px;
+    }
+
+    .section-heading p {
+        font-size: 13px;
     }
 
     .information-grid {
         grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .information-item {
+        padding: 12px 14px;
+    }
+
+    .information-item label,
+    .information-item span {
+        font-size: 13px;
+    }
+
+    .information-item strong {
+        font-size: 15px;
+    }
+
+    .information-item input {
+        min-height: 42px;
+        font-size: 15px;
     }
 
     .profile-actions {
-        justify-content: stretch;
+        align-items: stretch;
+        flex-direction: column;
+        margin-top: 16px;
     }
 
-    .btn-back {
+    .profile-form-actions {
         width: 100%;
+        flex-direction: column;
+    }
+
+    .btn-back,
+    .btn-edit,
+    .btn-cancel,
+    .btn-save {
+        width: 100%;
+        min-height: 43px;
+        font-size: 14px;
+    }
+
+    .access-information {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .access-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 15px;
+    }
+
+    .access-information strong {
+        font-size: 14px;
+    }
+
+    .access-information p {
+        font-size: 12px;
+    }
+
+    .profile-message {
+        padding: 11px 13px;
+        font-size: 13px;
+    }
+
+    .profile-footer {
+        padding: 17px 10px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   HP BERLAYAR KECIL
+========================================= */
+
+@media (max-width: 360px) {
+    .profile-header {
+        padding-inline: 10px;
+    }
+
+    .brand-text strong {
+        font-size: 18px;
+    }
+
+    .brand-text small {
+        font-size: 10px;
+    }
+
+    .header-account {
+        font-size: 10px;
+    }
+
+    .profile-container {
+        padding-inline: 12px;
+    }
+
+    .profile-heading h2 {
+        font-size: 21px;
+    }
+}
+
+/* =========================================
+   AKSESIBILITAS
+========================================= */
+
+:focus-visible {
+    outline: 3px solid #29a87c;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
     }
 }

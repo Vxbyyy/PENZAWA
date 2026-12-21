@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Detail Objek Wakaf | SIPERA</title>
+    <title>Detail Objek Wakaf | PENZAWA</title>
 
     <!-- Bootstrap 5 -->
     <link
@@ -29,26 +29,30 @@
          NAVBAR
     ========================== -->
 
-    <nav class="navbar-sipera">
+<nav class="navbar-sipera">
 
-        <div class="brand">
-
-            <div class="brand-icon">۞</div>
-
-            <div>
-                SIPERA
-                <div class="navbar-label">
-                    Sistem Informasi Pengelolaan Wakaf
-                </div>
-            </div>
-
+    <div class="brand">
+        <div class="brand-icon">
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=original"
+                alt="Logo Kementerian Agama"
+                class="brand-logo"
+            >
         </div>
 
-        <span class="navbar-label">
-            DETAIL OBJEK WAKAF
-        </span>
+        <div class="brand-text">
+            <strong>PENZAWA</strong>
+            <div class="navbar-label">
+                Pengelolaan Data Wakaf
+            </div>
+        </div>
+    </div>
 
-    </nav>
+    <span class="navbar-label">
+        DETAIL OBJEK WAKAF
+    </span>
+
+</nav>
 
 
     <main class="main-container">
@@ -57,94 +61,82 @@
              TOMBOL KEMBALI
         ========================== -->
 
-<a href="/#data-wakaf" class="back-button">
-    ← Kembali ke Daftar Objek Wakaf
-</a>
+<div class="detail-actions">
+
+    <a href="/admin" class="back-button">
+        ← Kembali ke Daftar Objek Wakaf
+    </a>
+
+    <a href="/admin/wakaf/edit/<%= data.id %>" class="edit-button">
+        ✎ Edit Objek Wakaf
+    </a>
+
+</div>
 
 
         <!-- =========================
              HERO / FOTO UTAMA
-        ========================== -->
+        ========================== --><section class="hero-card">
 
-        <section class="hero-card">
+    <div class="hero-image">
 
-            <div class="hero-image">
+        <img
+            src="<%= data.foto || '/images/masjid.jpg' %>"
+            alt="<%= data.namaObjek %>"
+        >
 
-                <img
-                    src="<%= data.foto || '/images/masjid.jpg' %>"
-                    alt="<%= data.namaObjek %>"
-                >
+        <div class="hero-overlay"></div>
 
-                <div class="hero-overlay"></div>
+        <div class="hero-content">
 
-                <div class="hero-content">
+            <span class="status-label">
+                ● <%= data.status || 'Objek Wakaf' %>
+            </span>
 
-                    <span class="status-label">
-                        ● <%= data.status || 'Objek Wakaf' %>
-                    </span>
+            <h1>
+                <%= data.namaObjek %>
+            </h1>
 
-                    <h1>
-                        <%= data.namaObjek %>
-                    </h1>
-
-                    <div class="hero-location">
-                        📍 <%= data.lokasi %>,
-                        Kelurahan <%= data.kelurahan %>,
-                        <%= data.kecamatan %>,
-                        <%= data.kota %>
-                    </div>
-
-                </div>
-
+            <div class="hero-location">
+                📍 <%= data.lokasi %>,
+                Kelurahan <%= data.kelurahan %>,
+                <%= data.kecamatan %>,
+                <%= data.kota %>
             </div>
 
+        </div>
 
-            <!-- RINGKASAN INFORMASI -->
+    </div>
 
-            <div class="stat-row">
+</section>
 
-                <div class="stat-item">
+<!-- RINGKASAN INFORMASI -->
 
-                    <div class="stat-label">
-                        Luas Tanah
-                    </div>
+<section class="stat-row">
 
-                    <div class="stat-value">
-                        <%= data.luasTanah %>
-                        <small>m²</small>
-                    </div>
+    <div class="stat-item">
+        <div class="stat-label">Luas Tanah</div>
+        <div class="stat-value">
+            <%= data.luasTanah %>
+            <small>m²</small>
+        </div>
+    </div>
 
-                </div>
+    <div class="stat-item">
+        <div class="stat-label">Kecamatan</div>
+        <div class="stat-value">
+            <%= data.kecamatan %>
+        </div>
+    </div>
 
+    <div class="stat-item">
+        <div class="stat-label">Kota</div>
+        <div class="stat-value">
+            <%= data.kota %>
+        </div>
+    </div>
 
-                <div class="stat-item">
-
-                    <div class="stat-label">
-                        Kecamatan
-                    </div>
-
-                    <div class="stat-value">
-                        <%= data.kecamatan %>
-                    </div>
-
-                </div>
-
-
-                <div class="stat-item">
-
-                    <div class="stat-label">
-                        Kota
-                    </div>
-
-                    <div class="stat-value">
-                        <%= data.kota %>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
+</section>
 
 
         <!-- =========================
@@ -462,7 +454,7 @@
 
         <footer class="footer">
 
-            SIPERA - Sistem Informasi Pengelolaan Wakaf
+            PENZAWA - Pengelolaan Data Wakaf
 
             <br>
 

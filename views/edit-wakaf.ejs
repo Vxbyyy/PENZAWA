@@ -5,15 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Edit Objek Wakaf | SIPERA</title>
+    <title>Edit Objek Wakaf | PENZAWA</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/tambah-wakaf.css">
-    <link rel="stylesheet" href="/css/edit-wakaf.css">
+
+    <link rel="stylesheet" href="/css/tambah-wakaf.css?v=2">
+    <link rel="stylesheet" href="/css/edit-wakaf.css?v=4">
 </head>
 
-<body>
+<body class="edit-page">
 
 <%
     const data = typeof objek !== 'undefined' ? objek : {};
@@ -24,10 +26,17 @@
 
 <nav class="navbar-sipera">
     <div class="brand">
-        <div class="brand-icon">۞</div>
-        <div>
-            SIPERA
-            <div class="brand-subtitle">Sistem Informasi Pengelolaan Wakaf</div>
+        <div class="brand-icon">
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png"
+                alt="Logo Kementerian Agama"
+                class="brand-logo"
+            >
+        </div>
+
+        <div class="brand-text">
+            <strong>PENZAWA</strong>
+            <small class="brand-subtitle">Pengelolaan Data Wakaf</small>
         </div>
     </div>
 
@@ -150,22 +159,10 @@
                     <textarea name="lokasi" rows="3" required><%= data.lokasi || '' %></textarea>
                 </div>
 
-                <div class="form-group">
-                    <label>Latitude</label>
-                    <input type="number" step="any" name="latitude"
-                        value="<%= data.latitude || '' %>">
-                </div>
-
-                <div class="form-group">
-                    <label>Longitude</label>
-                    <input type="number" step="any" name="longitude"
-                        value="<%= data.longitude || '' %>">
-                </div>
-
                 <div class="form-group full-width">
                     <label>Link Google Maps</label>
                     <input type="url" name="linkMaps"
-                        value="<%= data.linkMaps || '' %>"
+                        value="<%= data.linkMaps || data.link_maps || '' %>"
                         placeholder="https://maps.google.com/...">
                 </div>
             </div>
@@ -220,85 +217,88 @@
             </div>
         </section>
 
-        <!-- 04 LEGALITAS -->
-        <section class="form-card">
-            <div class="form-section-header">
-                <div class="section-number">04</div>
-                <div>
-                    <h2>Dokumen Legalitas dan Sertifikat</h2>
-                    <p>Informasi akta ikrar wakaf dan sertifikat tanah wakaf.</p>
-                </div>
-            </div>
+        
+<!-- 04 LEGALITAS -->
+<section class="form-card">
+    <div class="form-section-header">
+        <div class="section-number">04</div>
+        <div>
+            <h2>Dokumen Legalitas dan Sertifikat</h2>
+            <p>Informasi akta ikrar wakaf dan sertifikat tanah wakaf.</p>
+        </div>
+    </div>
 
-            <div class="form-grid">
-                <div class="form-group">
-                    <label>Jenis Akta Wakaf</label>
-                    <select name="jenisAkta">
-                        <option value="">Pilih jenis akta</option>
-                        <% ['AIW','APAIW','Belum Ada'].forEach(item => { %>
-                            <option value="<%= item %>" <%= data.jenisAkta === item ? 'selected' : '' %>>
-                                <%= item %>
-                            </option>
-                        <% }) %>
-                    </select>
-                </div>
+    <div class="form-grid">
 
-                <div class="form-group">
-                    <label>Nomor AIW / APAIW</label>
-                    <input type="text" name="nomorAkta"
-                        value="<%= data.nomorAkta || data.nomor_aiw || '' %>">
-                </div>
+        <div class="form-group">
+            <label>Jenis Akta Wakaf</label>
+            <select name="jenisAkta">
+                <option value="">Pilih jenis akta</option>
+                <option value="Sudah AIW"
+                    <%= data.jenisAkta === 'Sudah AIW' ? 'selected' : '' %>>
+                    Sudah AIW
+                </option>
+                <option value="Belum Ada"
+                    <%= data.jenisAkta === 'Belum Ada' ? 'selected' : '' %>>
+                    Belum Ada
+                </option>
+            </select>
+        </div>
 
-                <div class="form-group">
-                    <label>Tanggal Akta</label>
-                    <input type="date" name="tanggalAkta"
-                        value="<%= data.tanggalAkta || data.tanggal_aiw || '' %>">
-                </div>
+        <div class="form-group">
+            <label>Nomor AIW</label>
+            <input type="text" name="nomorAkta"
+                value="<%= data.nomorAkta || data.nomor_aiw || '' %>">
+        </div>
 
-                <div class="form-group">
-                    <label>Nomor Sertifikat Tanah Wakaf</label>
-                    <input type="text" name="nomorSertifikat"
-                        value="<%= data.nomorSertifikat || data.nomor_sertifikat || '' %>">
-                </div>
+        <div class="form-group">
+            <label>Tanggal Akta</label>
+            <input type="date" name="tanggalAkta"
+                value="<%= data.tanggalAkta || data.tanggal_aiw || '' %>">
+        </div>
 
-                <div class="form-group">
-                    <label>Status Sertifikat</label>
-                    <select name="statusSertifikat">
-                        <option value="">Pilih status sertifikat</option>
-                        <option value="Sudah Bersertifikat"
-                            <%= ['Sudah Bersertifikat','Sudah Ada'].includes(data.statusSertifikat || data.status_sertifikat) ? 'selected' : '' %>>
-                            Sudah Bersertifikat
-                        </option>
-                        <option value="Dalam Proses"
-                            <%= data.statusSertifikat === 'Dalam Proses' || data.status_sertifikat === 'Dalam Proses' ? 'selected' : '' %>>
-                            Dalam Proses
-                        </option>
-                        <option value="Belum Bersertifikat"
-                            <%= ['Belum Bersertifikat','Belum Ada'].includes(data.statusSertifikat || data.status_sertifikat) ? 'selected' : '' %>>
-                            Belum Bersertifikat
-                        </option>
-                    </select>
-                </div>
+        <div class="form-group">
+            <label>Nomor Sertifikat Tanah Wakaf</label>
+            <input type="text" name="nomorSertifikat"
+                value="<%= data.nomorSertifikat || data.nomor_sertifikat || '' %>">
+        </div>
 
-                <div class="form-group">
-                    <label>Nama Wakif</label>
-                    <input type="text" name="namaWakif"
-                        value="<%= data.namaWakif || data.nama_wakif || '' %>">
-                </div>
+        <div class="form-group">
+            <label>Status Sertifikat</label>
+            <select name="statusSertifikat">
+                <option value="">Pilih status sertifikat</option>
 
-                <div class="form-group">
-                    <label>Nama Nazhir</label>
-                    <input type="text" name="namaNazhir"
-                        value="<%= data.namaNazhir || data.nama_nazhir || '' %>">
-                </div>
+                <option value="Sudah Bersertifikat"
+                    <%= ['Sudah Bersertifikat', 'Sudah Ada'].includes(data.statusSertifikat || data.status_sertifikat) ? 'selected' : '' %>>
+                    Sudah Bersertifikat
+                </option>
 
-                <div class="form-group">
-                    <label>Nama PPAIW</label>
-                    <input type="text" name="namaPPAIW"
-                        value="<%= data.namaPPAIW || '' %>">
-                </div>
-            </div>
-        </section>
+                <option value="Dalam Proses"
+                    <%= data.statusSertifikat === 'Dalam Proses' || data.status_sertifikat === 'Dalam Proses' ? 'selected' : '' %>>
+                    Dalam Proses
+                </option>
+
+                <option value="Belum Bersertifikat"
+                    <%= ['Belum Bersertifikat', 'Belum Ada'].includes(data.statusSertifikat || data.status_sertifikat) ? 'selected' : '' %>>
+                    Belum Bersertifikat
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Wakif</label>
+            <input type="text" name="namaWakif"
+                value="<%= data.namaWakif || data.nama_wakif || '' %>">
+        </div>
+
+        <div class="form-group">
+            <label>Nama Nazhir</label>
+            <input type="text" name="namaNazhir"
+                value="<%= data.namaNazhir || data.nama_nazhir || '' %>">
+        </div>
+
+    </div>
+</section>
 
         <!-- 05 FOTO -->
         <section class="form-card">
@@ -313,9 +313,12 @@
             <div class="form-group">
                 <label>Foto Utama Saat Ini</label>
 
-                <% if (data.foto) { %>
+                <% if (data.fotoUtama) { %>
                     <div class="current-photo">
-                        <img src="<%= data.foto %>" alt="Foto utama objek wakaf">
+                        <img
+                            src="<%= data.fotoUtama %>"
+                            alt="Foto utama objek wakaf"
+                        >
                     </div>
                 <% } else { %>
                     <p class="no-photo">Belum ada foto utama yang tersimpan.</p>
@@ -362,8 +365,10 @@
         </section>
 
         <div class="form-actions">
-            <a href="/admin" class="btn-cancel">Batal</a>
-            <button type="reset" class="btn-reset">Reset Formulir</button>
+            <a href="/wakaf/<%= data.id %>" class="btn-cancel">
+                Batal
+            </a>
+
             <button type="submit" class="btn-save" id="btnSimpan">
                 Simpan Perubahan →
             </button>
@@ -372,7 +377,7 @@
     </form>
 
     <footer class="footer">
-        SIPERA - Sistem Informasi Pengelolaan Wakaf
+        PENZAWA - Sistem Informasi Pengelolaan Wakaf
         <br>
         Kantor Kementerian Agama Kota Parepare
     </footer>

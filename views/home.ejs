@@ -30,12 +30,11 @@
 
                 <span>
                     <span class="brand-title">
-                        PENZAWA
-                        <span class="brand-tag">PAREPARE</span>
+                        PENZAWA PAREPARE
                     </span>
 
                     <span class="brand-subtitle">
-                        Pengelolaan Zakat dan Wakaf
+                        Penyelenggara Zakat dan Wakaf
                     </span>
                 </span>
             </a>
@@ -58,14 +57,7 @@
         <!-- BAGIAN BERANDA DAN PENCARIAN -->
         <section id="beranda" class="hero">
             <div class="hero-content">
-                <span class="pill">● PORTAL INFORMASI WAKAF PAREPARE</span>
-
-                <h1>
-                    Portal Informasi
-                    <span>Masjid dan Objek Wakaf</span>
-                    Kota Parepare
-                </h1>
-
+                <span class="pill">● PORTAL INFORMASI OBJEK WAKAF KOTA PAREPARE</span>
                 <p class="hero-description">
                     Temukan informasi masjid dan objek wakaf di Kota Parepare.
                     Cari berdasarkan nama masjid, kelurahan, kecamatan,
@@ -89,57 +81,6 @@
                         </button>
                     </div>
 
-                    <div class="filter-selects">
-                        <select id="filter-kelurahan" aria-label="Filter kelurahan">
-                            <option value="">Semua Kelurahan</option>
-
-                            <% const daftarKelurahan = [...new Set(
-                                objekWakaf
-                                    .map(objek => objek.kelurahan)
-                                    .filter(Boolean)
-                            )].sort(); %>
-
-                            <% daftarKelurahan.forEach(kelurahan => { %>
-                                <option value="<%= kelurahan %>">
-                                    <%= kelurahan %>
-                                </option>
-                            <% }) %>
-                        </select>
-
-                        <select id="filter-kecamatan" aria-label="Filter kecamatan">
-                            <option value="">Semua Kecamatan</option>
-
-                            <% const daftarKecamatan = [...new Set(
-                                objekWakaf
-                                    .map(objek => objek.kecamatan)
-                                    .filter(Boolean)
-                            )].sort(); %>
-
-                            <% daftarKecamatan.forEach(kecamatan => { %>
-                                <option value="<%= kecamatan %>">
-                                    <%= kecamatan %>
-                                </option>
-                            <% }) %>
-                        </select>
-
-                        <select id="filter-peruntukan" aria-label="Filter peruntukan">
-                            <option value="">Semua Peruntukan</option>
-
-                            <% const daftarPeruntukan = [...new Set(
-                                objekWakaf
-                                    .map(objek => objek.peruntukan)
-                                    .filter(Boolean)
-                            )].sort(); %>
-
-                            <% daftarPeruntukan.forEach(peruntukan => { %>
-                                <option value="<%= peruntukan %>">
-                                    <%= peruntukan %>
-                                </option>
-                            <% }) %>
-                        </select>
-                    </div>
-                </form>
-            </div>
 
         </section>
 
@@ -147,7 +88,6 @@
         <section id="statistik" class="section">
             <div class="section-heading">
                 <div>
-                    <span class="eyebrow">INFORMASI DATA</span>
                     <h2>Ringkasan Data Masjid</h2>
                 </div>
             </div>
@@ -198,7 +138,6 @@
             <div class="district-panel">
                 <div class="section-heading">
                     <div>
-                        <span class="eyebrow">SEBARAN DATA</span>
                         <h2>Jumlah Masjid Tiap Kecamatan</h2>
                     </div>
                 </div>
@@ -222,27 +161,15 @@
                 </div>
             </div>
 
-            <p class="small-note">
-                Ringkasan data ditampilkan berdasarkan data objek wakaf
-                yang tercatat pada website PENZAWA.
-            </p>
         </section>
 
         <!-- DAFTAR OBJEK WAKAF -->
         <section id="data-wakaf" class="section">
             <div class="section-heading">
                 <div>
-                    <span class="eyebrow">DIREKTORI OBJEK</span>
                     <h2>Informasi Objek Wakaf</h2>
                 </div>
 
-                <button
-                    id="reset-filter"
-                    type="button"
-                    class="text-button"
-                >
-                    Reset filter
-                </button>
             </div>
 
             <p id="result-count" class="result-count" aria-live="polite">
@@ -264,19 +191,29 @@
                             class="object-card-link"
                             aria-label="Lihat detail <%= objek.nama %>"
                         >
-                            <div class="object-visual">
-                                <span class="object-type">
-                                    <%= objek.peruntukan || 'Objek Wakaf' %>
-                                </span>
 
-                                <span class="visual-symbol" aria-hidden="true">
-                                    ▥
-                                </span>
 
-                                <span class="visual-caption">
-                                    Foto belum tersedia
-                                </span>
-                            </div>
+
+<div class="object-visual">
+    <% if (objek.foto) { %>
+        <img
+            class="object-photo"
+            src="<%= objek.foto %>"
+            alt="Foto <%= objek.nama %>"
+            loading="lazy"
+        >
+    <% } else { %>
+        <span class="visual-symbol" aria-hidden="true">▥</span>
+        <span class="visual-caption">Foto belum tersedia</span>
+    <% } %>
+
+    <span class="object-type">
+        <%= objek.peruntukan || 'Objek Wakaf' %>
+    </span>
+</div>
+
+
+
 
                             <div class="object-content">
                                 <div class="object-meta">
@@ -311,21 +248,22 @@
                 <% }) %>
             </div>
 
-            <div id="empty-state" class="panel empty-state" hidden>
-                <h3>Data tidak ditemukan</h3>
-                <p>
-                    Silakan ubah kata kunci atau pilihan filter
-                    untuk menemukan objek wakaf.
-                </p>
-            </div>
+
+<div id="empty-state" class="panel empty-state" hidden>
+    <h3>Data tidak ditemukan</h3>
+    <p>
+        Silakan periksa kembali nama masjid atau objek wakaf
+        yang kamu cari.
+    </p>
+</div>
+
         </section>
 
         <!-- PANDUAN PENGGUNA -->
         <section id="panduan" class="section">
             <div class="section-heading">
                 <div>
-                    <span class="eyebrow">PANDUAN PENGGUNA</span>
-                    <h2>Cara Menggunakan PENZAWA</h2>
+                    <h2>Panduan Pengguna</h2>
                 </div>
             </div>
 
@@ -382,7 +320,7 @@
 
                 <div>
                     <strong>PENZAWA</strong>
-                    <span>Pengelolaan Zakat dan Wakaf</span>
+                    <span>Penyelenggara Zakat dan Wakaf</span>
                     <span>Kota Parepare</span>
                 </div>
             </div>
@@ -395,7 +333,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Instagram Kemenag Kota Parepare
+                    @kemenagkotaparepare
                 </a>
             </div>
 
