@@ -1,4 +1,3 @@
-
 const path = require('path');
 
 require('dotenv').config({
@@ -8,7 +7,6 @@ require('dotenv').config({
 const express = require('express');
 const session = require('express-session');
 
-const db = require('./config/database');
 const publicController = require('./controllers/publicController');
 
 const {
@@ -64,6 +62,9 @@ app.use(session({
 // Beranda publik.
 app.get('/', publicController.home);
 
+// Halaman detail objek wakaf.
+app.get('/wakaf/:id', publicController.detail);
+
 // Route login, dashboard, dan logout.
 app.use(authRoutes);
 
@@ -84,38 +85,21 @@ app.use((error, req, res, next) => {
         'Terjadi kesalahan. Periksa pesan di terminal.'
     );
 });
+// Menjalankan server PENZAWA.
+function startServer() {
+    const server = app.listen(PORT, () => {
+        console.log(`Server berjalan di http://localhost:${PORT}`);
+        console.log('Firebase Firestore siap digunakan.');
+    });
 
-// Uji database, kemudian jalankan server.
-async function startServer() {
-    try {
-        await db.query('SELECT 1');
-
-        console.log('Database MySQL berhasil terhubung!');
-
-        const server = app.listen(PORT, () => {
-            console.log(
-                `Server berjalan di http://localhost:${PORT}`
-            );
-        });
-
-        server.on('error', async (error) => {
-            console.error(
-                'Server gagal dijalankan:',
-                error.message
-            );
-
-            await db.end();
-            process.exitCode = 1;
-        });
-    } catch (error) {
+    server.on('error', (error) => {
         console.error(
-            'Koneksi database gagal:',
+            'Server gagal dijalankan:',
             error.message
         );
 
-        await db.end();
         process.exitCode = 1;
-    }
+    });
 }
 
 startServer();

@@ -5,7 +5,7 @@ require('dotenv').config({
 });
 
 const bcrypt = require('bcryptjs');
-const db = require('../config/database');
+const { db } = require('../config/firebase');
 
 async function buatPetugas() {
     try {
@@ -21,58 +21,49 @@ async function buatPetugas() {
         }
 
         if (!/^[a-zA-Z0-9._-]{3,80}$/.test(username)) {
-            throw new Error(
-                'Username 3–80 karakter: huruf, angka, titik, _ atau -.'
-            );
+            throw new Error('Format username tidak valid.');
         }
 
         if (password.length < 12 || password.startsWith('GANTI')) {
             throw new Error(
-                'Ganti password awal dengan password unik minimal 12 karakter.'
+                'Password harus minimal 12 karakter dan bukan password contoh.'
             );
         }
 
-        await db.query(`
-            CREATE TABLE IF NOT EXISTS penzawa_users (
-                id INT AUTO_INCREMENT PRIMARY KEY,
-                nama VARCHAR(150) NOT NULL,
-                username VARCHAR(80) NOT NULL UNIQUE,
-                password_hash VARCHAR(255) NOT NULL,
-                role ENUM('pengelola', 'petugas')
-                    NOT NULL DEFAULT 'petugas',
-                aktif TINYINT(1) NOT NULL DEFAULT 1,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
-        `);
+        // Periksa apakah username sudah digunakan.
+        const existing = await db.collection('penzawa_users')
+            .where('username', '==', username)
+            .limit(1)
+            .get();
 
-        const [existing] = await db.execute(
-            'SELECT id FROM penzawa_users WHERE username = ?',
-            [username]
-        );
-
-        if (existing.length) {
+        if (!existing.empty) {
             throw new Error(
-                'Username sudah tersedia. Akun lama tidak diubah.'
+                'Username sudah terdaftar. Akun tidak diubah.'
             );
         }
 
+        // Buat password hash.
         const hash = await bcrypt.hash(password, 12);
 
-        await db.execute(
-            `INSERT INTO penzawa_users
-                (nama, username, password_hash, role)
-             VALUES (?, ?, ?, ?)`,
-            [nama, username, hash, 'pengelola']
-        );
+        // Simpan akun Pengelola ke Firestore.
+        await db.collection('penzawa_users')
+            .doc(username)
+            .create({
+                nama,
+                username,
+                password_hash: hash,
+                role: 'pengelola',
+                aktif: true,
+                created_at: new Date()
+            });
 
-        console.log('Akun pengelola Penzawa berhasil dibuat.');
+        console.log('Akun Pengelola PENZAWA berhasil dibuat.');
         console.log('Username:', username);
         console.log('Password tidak ditampilkan.');
+
     } catch (error) {
         console.error('Pembuatan akun gagal:', error.message);
         process.exitCode = 1;
-    } finally {
-        await db.end();
     }
 }
 

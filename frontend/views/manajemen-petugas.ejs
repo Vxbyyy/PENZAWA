@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/manajemen-petugas.css">
+</head>
+
+<body class="petugas-page">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+        <div class="page-container header-content">
+
+            <a class="brand" href="/admin">
+
+                <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=original;"
+                    alt="Logo Kementerian Agama"
+                    class="brand-logo"
+                >
+
+                <div class="brand-text">
+                    <strong>PENZAWA PAREPARE</strong>
+                    <span>Portal Informasi Wakaf Kota Parepare</span>
+                </div>
+
+            </a>
+        </div>
+    </header>
+
+    <main class="petugas-container">
+
+<!-- JUDUL DAN TOMBOL AKSI -->
+<div class="petugas-heading-row">
+
+    <div>
+        <h1>Manajemen Petugas</h1>
+        <p>Kelola akun petugas PENZAWA.</p>
+    </div>
+
+    <div class="petugas-heading-actions">
+        <a href="/admin" class="petugas-button petugas-button-secondary">
+            ← Kembali ke Dashboard
+        </a>
+
+        <a href="/admin/petugas/tambah" class="petugas-button">
+            + Tambah Petugas
+        </a>
+    </div>
+
+</div>
+        </section>
+
+        <!-- NOTIFIKASI -->
+        <% if (pesan) { %>
+            <div class="petugas-alert petugas-alert-success" role="status">
+                <%= pesan %>
+            </div>
+        <% } %>
+
+        <!-- RINGKASAN -->
+        <section class="petugas-summary">
+
+            <article class="petugas-summary-card">
+                <div class="petugas-summary-icon" aria-hidden="true">
+                    ♙
+                </div>
+
+                <div>
+                    <span>Total Petugas</span>
+                    <strong><%= petugas.length %></strong>
+                </div>
+            </article>
+
+            <article class="petugas-summary-card">
+                <div class="petugas-summary-icon" aria-hidden="true">
+                    ✓
+                </div>
+
+                <div>
+                    <span>Akun Aktif</span>
+                    <strong>
+                        <%= petugas.filter(item => item.aktif).length %>
+                    </strong>
+                </div>
+            </article>
+
+            <article class="petugas-summary-card">
+                <div class="petugas-summary-icon" aria-hidden="true">
+                    !
+                </div>
+
+                <div>
+                    <span>Akun Nonaktif</span>
+                    <strong>
+                        <%= petugas.filter(item => !item.aktif).length %>
+                    </strong>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- DAFTAR PETUGAS -->
+        <section class="petugas-panel">
+
+            <div class="petugas-panel-header">
+
+                <div>
+                    <h2>Daftar Akun Petugas</h2>
+                    <p>
+                        Informasi akun petugas yang terdaftar dalam sistem.
+                    </p>
+                </div>
+
+                <div class="petugas-search">
+                    <span aria-hidden="true">⌕</span>
+
+                    <input
+                        type="search"
+                        id="cariPetugas"
+                        placeholder="Cari nama atau username..."
+                        autocomplete="off"
+                    >
+                </div>
+
+            </div>
+
+            <div class="petugas-table-wrapper">
+
+                <table class="petugas-table">
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Petugas</th>
+                            <th>Username</th>
+                            <th>Tanggal Dibuat</th>
+                            <th>Status Akun</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="daftarPetugas">
+
+                        <% if (petugas.length === 0) { %>
+
+                            <tr>
+                                <td colspan="6">
+                                    <div class="petugas-empty">
+                                        <div class="petugas-empty-icon">
+                                            ♙
+                                        </div>
+
+                                        <h3>Belum Ada Petugas</h3>
+
+                                        <p>
+                                            Belum ada akun petugas yang terdaftar.
+                                            Silakan tambahkan akun petugas baru.
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        <% } else { %>
+
+                            <% petugas.forEach((item, index) => { %>
+
+<tr class="petugas-row">
+
+    <td><%= index + 1 %></td>
+
+    <td>
+        <div class="petugas-name">
+
+            <div class="petugas-avatar">
+                <%= item.nama.charAt(0).toUpperCase() %>
+            </div>
+
+            <div>
+                <strong><%= item.nama %></strong>
+                <small>Petugas PENZAWA</small>
+            </div>
+
+        </div>
+    </td>
+
+    <td>
+        <%= item.username %>
+    </td>
+
+    <td>
+        <%= item.created_at
+            ? new Date(item.created_at).toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            })
+            : '-' %>
+    </td>
+
+    <td>
+        <% if (item.aktif) { %>
+
+            <span class="petugas-status petugas-status-active">
+                Aktif
+            </span>
+
+        <% } else { %>
+
+            <span class="petugas-status petugas-status-inactive">
+                Nonaktif
+            </span>
+
+        <% } %>
+    </td>
+
+    <!-- TOMBOL HAPUS -->
+    <td>
+        <form
+            action="/admin/petugas/<%= encodeURIComponent(item.id) %>/hapus"
+            method="POST"
+            onsubmit="return confirm('Yakin ingin menghapus akun petugas ini?');"
+        >
+            <input
+                type="hidden"
+                name="_csrf"
+                value="<%= csrfToken %>"
+            >
+
+            <button
+                type="submit"
+                class="petugas-delete-button"
+            >
+                Hapus
+            </button>
+        </form>
+    </td>
+
+</tr>
+
+                            <% }) %>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+                <div
+                    class="petugas-empty"
+                    id="petugasTidakDitemukan"
+                    hidden
+                >
+                    <h3>Petugas Tidak Ditemukan</h3>
+                    <p>Coba gunakan nama atau username yang berbeda.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="petugas-footer">
+        PENZAWA · Portal Pengelola Data Wakaf Kota Parepare
+    </footer>
+
+    <!-- PENCARIAN PETUGAS -->
+    <script>
+        const inputCari = document.getElementById('cariPetugas');
+        const daftarPetugas = document.getElementById('daftarPetugas');
+        const pesanKosong = document.getElementById('petugasTidakDitemukan');
+
+        inputCari.addEventListener('input', function () {
+            const kataKunci = this.value.toLowerCase().trim();
+
+            const baris = daftarPetugas.querySelectorAll('.petugas-row');
+
+            let jumlahTampil = 0;
+
+            baris.forEach(function (item) {
+                const teks = item.textContent.toLowerCase();
+                const cocok = teks.includes(kataKunci);
+
+                item.style.display = cocok ? '' : 'none';
+
+                if (cocok) {
+                    jumlahTampil++;
+                }
+            });
+
+            pesanKosong.hidden = jumlahTampil > 0 || baris.length === 0;
+        });
+    </script>
+
+</body>
+</html>

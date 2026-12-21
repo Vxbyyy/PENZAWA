@@ -1,106 +1,162 @@
-// Data awal untuk membangun dan menguji tampilan.
-// Sumber: contoh baris dari Excel yang diberikan.
-// Belum merupakan daftar lengkap objek wakaf Kota Parepare.
-// Berikutnya, sumber data ini dapat diganti dengan query MySQL.
 
-const objekAwal = [
-    {
-        id: 1,
-        nama: 'Masjid Darul Jannah Munawwir',
-        lokasi: 'Jl. Abbanuangnge, Kel. Lapadde',
-        kecamatan: 'Ujung',
-            kelurahan: 'Lapadde',
-        luas: 1051,
-        peruntukan: 'Masjid',
-        statusAiw: 'Perlu Verifikasi',
-        statusSertifikat: 'Perlu Verifikasi'
-    },
-    {
-        id: 2,
-        nama: 'Masjid Tamirul Ummah',
-        lokasi: 'Jl. Lagaligo Timur, Kel. Lapadde',
-        kecamatan: 'Ujung',
-            kelurahan: 'Lapadde',
-        luas: 192,
-        peruntukan: 'Masjid',
-        statusAiw: 'Perlu Verifikasi',
-        statusSertifikat: 'Perlu Verifikasi'
-    },
-    {
-        id: 3,
-        nama: 'Masjid Rahmatullah',
-        lokasi: 'Jl. Lasangga, Kel. Lapadde',
-        kecamatan: 'Ujung',
-            kelurahan: 'Lapadde',
-        luas: null,
-        peruntukan: 'Masjid',
-        statusAiw: 'Perlu Verifikasi',
-        statusSertifikat: 'Perlu Verifikasi'
-    }
-];
+const { db } = require('../config/firebase');
 
-function home(req, res) {
-const statistik = {
-    total: objekAwal.length,
-
-    aiw: objekAwal.filter(
-        objek => objek.statusAiw === 'Sudah Ada'
-    ).length,
-
-    belumAiw: objekAwal.filter(
-        objek => objek.statusAiw === 'Belum Ada'
-    ).length,
-
-    perluVerifikasi: objekAwal.filter(
-        objek =>
-            objek.statusAiw === 'Perlu Verifikasi' ||
-            objek.statusSertifikat === 'Perlu Verifikasi'
-    ).length
-};
-
-    res.render('home', {
-        title: 'PENZAWA | Informasi Wakaf Kota Parepare',
-        objekWakaf: objekAwal,
-        statistik,
-        formatAngka: angka =>
-            new Intl.NumberFormat('id-ID').format(angka)
-    });
-}
-
-
-function detail(req, res) {
-    const objek = objekAwal.find(
-        item => item.id === Number(req.params.id)
-    );
-
-    if (!objek) {
-        return res.status(404).send('Objek wakaf tidak ditemukan.');
+// Mengolah data array dari Firestore.
+function parseList(value) {
+    if (Array.isArray(value)) {
+        return value;
     }
 
-    const data = {
-        namaObjek: objek.nama,
-        foto: null,
-        status: 'Data Awal',
-        lokasi: objek.lokasi,
-        kelurahan: '',
-        kecamatan: objek.kecamatan,
-        kota: 'Kota Parepare',
-        luasTanah: objek.luas,
-        peruntukan: Array.isArray(objek.peruntukan)
-            ? objek.peruntukan
-            : [objek.peruntukan].filter(Boolean),
-        nomorSertifikat: objek.nomorSertifikat || '',
-        statusSertifikat: objek.statusSertifikat || '',
-        jenisAkta: '',
-        nomorAkta: objek.nomorAiw || '',
-        galeri: []
-    };
+    if (!value) {
+        return [];
+    }
 
-    res.render('detail-wakaf', {
-        title: 'Detail Objek Wakaf | SIPERA',
-        data
-    });
+    try {
+        const parsed = JSON.parse(value);
+        return Array.isArray(parsed) ? parsed : [parsed];
+    } catch {
+        return [value];
+    }
 }
 
+// HALAMAN UTAMA
+async function home(req, res) {
+    try {
+        // Mengambil seluruh objek wakaf dari Firestore.
+        const snapshot = await db.collection('objek_wakaf')
+            .get();
+
+        const objekWakaf = snapshot.docs
+            .map(doc => {
+                const objek = doc.data();
+
+                return {
+                    id: doc.id,
+                    nama: objek.nama_objek || '',
+                    foto: objek.foto_utama || null,
+                    lokasi: objek.lokasi || '',
+                    kecamatan: objek.kecamatan || '',
+                    kelurahan: objek.kelurahan || '',
+                    luas: objek.luas_tanah ?? 0,
+                    peruntukan: parseList(objek.peruntukan).join(', '),
+                    statusAiw: objek.status_aiw || 'Perlu Verifikasi',
+                    statusSertifikat: objek.status_sertifikat || 'Perlu Verifikasi'
+                };
+            })
+            .sort((a, b) => b.id.localeCompare(a.id));
+
+        // Mengambil daftar kecamatan dari data objek wakaf.
+        const daftarKecamatan = [
+            ...new Set(
+                objekWakaf
+                    .map(objek => objek.kecamatan)
+                    .filter(
+                        kecamatan =>
+                            typeof kecamatan === 'string' &&
+                            kecamatan.trim() !== ''
+                    )
+            )
+        ].sort((a, b) => a.localeCompare(b, 'id'));
+
+        // Menghitung statistik berdasarkan data Firestore.
+        const statistik = {
+            total: objekWakaf.length,
+
+            aiw: objekWakaf.filter(
+                objek => objek.statusAiw === 'Sudah Ada'
+            ).length,
+
+            belumAiw: objekWakaf.filter(
+                objek => objek.statusAiw === 'Belum Ada'
+            ).length,
+
+            perluVerifikasi: objekWakaf.filter(
+                objek =>
+                    objek.statusAiw === 'Perlu Verifikasi' ||
+                    objek.statusSertifikat === 'Perlu Verifikasi'
+            ).length
+        };
+
+        return res.render('home', {
+            title: 'PENZAWA | Informasi Wakaf Kota Parepare',
+            objekWakaf,
+            statistik,
+            daftarKecamatan,
+            formatAngka: angka =>
+                new Intl.NumberFormat('id-ID').format(angka)
+        });
+
+    } catch (error) {
+        console.error('Kesalahan membuka halaman utama:', error);
+
+        return res.status(500).send(
+            'Terjadi kesalahan saat menampilkan halaman utama.'
+        );
+    }
+}
+
+// HALAMAN DETAIL OBJEK WAKAF
+async function detail(req, res) {
+    try {
+        const id = req.params.id;
+
+        if (!id || typeof id !== 'string') {
+            return res.status(404).send('Objek wakaf tidak ditemukan.');
+        }
+
+        const doc = await db.collection('objek_wakaf')
+            .doc(id)
+            .get();
+
+        if (!doc.exists) {
+            return res.status(404).send('Objek wakaf tidak ditemukan.');
+        }
+
+        const objek = doc.data();
+
+        const peruntukan = parseList(objek.peruntukan);
+        const galeri = parseList(objek.galeri_foto);
+
+        let jenisAkta = 'Perlu Verifikasi';
+
+        if (objek.status_aiw === 'Sudah Ada') {
+            jenisAkta = 'Sudah AIW';
+        } else if (objek.status_aiw === 'Belum Ada') {
+            jenisAkta = 'Belum Ada';
+        }
+
+        const data = {
+            id: doc.id,
+            namaObjek: objek.nama_objek || '',
+            foto: objek.foto_utama || null,
+            status: objek.status_penggunaan || 'Objek Wakaf',
+            lokasi: objek.lokasi || '',
+            kelurahan: objek.kelurahan || '',
+            kecamatan: objek.kecamatan || '',
+            kota: objek.kota || '',
+            luasTanah: objek.luas_tanah ?? 0,
+            peruntukan,
+
+            nomorSertifikat: objek.nomor_sertifikat || '',
+            statusSertifikat: objek.status_sertifikat || '',
+
+            jenisAkta,
+            nomorAkta: objek.nomor_aiw || '',
+            galeri
+        };
+
+        return res.render('detail-wakaf', {
+            title: 'Detail Objek Wakaf | PENZAWA',
+            data
+        });
+
+    } catch (error) {
+        console.error('Kesalahan membuka detail wakaf:', error);
+
+        return res.status(500).send(
+            'Terjadi kesalahan saat menampilkan detail objek wakaf.'
+        );
+    }
+}
 
 module.exports = { home, detail };

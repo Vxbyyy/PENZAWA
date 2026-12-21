@@ -1,22 +1,21 @@
+
 const express = require('express');
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const { rateLimit } = require('express-rate-limit');
 
-const db = require('../config/database');
+const { db } = require('../config/firebase');
 const adminController = require('../controllers/adminController');
 
 const router = express.Router();
 
 const ALLOWED_ROLES = ['pengelola', 'petugas'];
 
-// Hash pengganti untuk pemeriksaan saat username tidak ditemukan.
 const dummyHash = bcrypt.hashSync(
     crypto.randomBytes(32).toString('hex'),
     12
 );
 
-// Meneruskan kesalahan ke error handler di app.js.
 const asyncHandler = handler => (req, res, next) => {
     Promise.resolve()
         .then(() => handler(req, res, next))
@@ -103,17 +102,14 @@ const loginLimiter = rateLimit({
    PEMERIKSAAN AKSES PETUGAS
 ===================================== */
 
-
 const requirePetugas = asyncHandler(async (req, res, next) => {
 
-    // FRONTEND DEVELOPMENT MODE
-    // Tidak perlu login dan tidak perlu memeriksa database.
     if (
         process.env.DISABLE_LOGIN === 'true' &&
         process.env.NODE_ENV !== 'production'
     ) {
         req.user = {
-            id: 0,
+            id: 'preview',
             nama: 'Petugas Pratinjau',
             username: 'pratinjau',
             role: 'petugas'
@@ -122,24 +118,21 @@ const requirePetugas = asyncHandler(async (req, res, next) => {
         return next();
     }
 
-    // LOGIN NORMAL
     if (!req.session.userId) {
         return res.redirect('/login');
     }
 
-    const [rows] = await db.execute(
-        `SELECT id, nama, username, role
-         FROM penzawa_users
-         WHERE id = ? AND aktif = 1
-         LIMIT 1`,
-        [req.session.userId]
-    );
+    const userDoc = await db
+        .collection('penzawa_users')
+        .doc(String(req.session.userId))
+        .get();
 
-    const user = rows[0];
+    const userData = userDoc.exists ? userDoc.data() : null;
 
     if (
-        !user ||
-        !ALLOWED_ROLES.includes(user.role)
+        !userData ||
+        (userData.aktif !== true && userData.aktif !== 1) ||
+        !ALLOWED_ROLES.includes(userData.role)
     ) {
         return req.session.destroy(error => {
             if (error) return next(error);
@@ -152,25 +145,39 @@ const requirePetugas = asyncHandler(async (req, res, next) => {
         });
     }
 
-    req.user = user;
+req.user = {
+    id: userDoc.id,
+    nama: userData.nama || '',
+    username: userData.username || '',
+    role: userData.role,
+    fotoProfil: userData.foto_profil || ''
+};
 
     next();
 });
 
+/* =====================================
+   PEMBATASAN AKSES KHUSUS PENGELOLA
+===================================== */
+
+const requirePengelola = (req, res, next) => {
+    if (!req.user || req.user.role !== 'pengelola') {
+        return res.status(403).send(
+            'Akses ditolak. Halaman ini hanya dapat diakses oleh pengelola.'
+        );
+    }
+
+    next();
+};
 
 /* =====================================
-   HALAMAN LOGIN
-===================================== */
-/* =====================================
    PRATINJAU UI (SEMENTARA)
-   Hanya aktif jika NODE_ENV bukan production.
-   HAPUS blok ini sebelum aplikasi dipublikasikan.
 ===================================== */
 
 if (process.env.NODE_ENV !== 'production') {
     router.get('/preview-admin', (req, res) => {
         req.user = {
-            id: 0,
+            id: 'preview',
             nama: 'Petugas Pratinjau',
             username: 'pratinjau',
             role: 'petugas'
@@ -184,6 +191,9 @@ if (process.env.NODE_ENV !== 'production') {
     });
 }
 
+/* =====================================
+   HALAMAN LOGIN
+===================================== */
 
 router.get('/login', (req, res) => {
 
@@ -199,16 +209,15 @@ router.get('/login', (req, res) => {
     }
 
     return res.render('login', {
-        title: 'Login Petugas Penzawa | SIPERA',
+        title: 'Login Petugas PENZAWA',
         error: '',
         username: '',
         csrfToken: csrfToken(req)
     });
 });
 
-
 /* =====================================
-   PROSES LOGIN
+   PROSES LOGIN FIRESTORE
 ===================================== */
 
 router.post(
@@ -216,6 +225,7 @@ router.post(
     loginLimiter,
     verifyCsrf,
     asyncHandler(async (req, res, next) => {
+
         const username =
             typeof req.body.username === 'string'
                 ? req.body.username.trim()
@@ -228,7 +238,7 @@ router.post(
 
         const renderFailed = () => {
             return res.status(401).render('login', {
-                title: 'Login Petugas Penzawa | SIPERA',
+                title: 'Login Petugas PENZAWA',
                 error:
                     'Username atau kata sandi tidak sesuai, atau akun tidak aktif.',
                 username: username.slice(0, 80),
@@ -245,15 +255,17 @@ router.post(
             return renderFailed();
         }
 
-        const [rows] = await db.execute(
-            `SELECT id, password_hash, role, aktif
-             FROM penzawa_users
-             WHERE username = ?
-             LIMIT 1`,
-            [username]
-        );
+        const snapshot = await db
+            .collection('penzawa_users')
+            .where('username', '==', username)
+            .limit(1)
+            .get();
 
-        const user = rows[0];
+        const userDoc = snapshot.empty
+            ? null
+            : snapshot.docs[0];
+
+        const user = userDoc ? userDoc.data() : null;
 
         const validPassword = await bcrypt.compare(
             password,
@@ -263,21 +275,19 @@ router.post(
         if (
             !user ||
             !validPassword ||
-            !user.aktif ||
+            (user.aktif !== true && user.aktif !== 1) ||
             !ALLOWED_ROLES.includes(user.role)
         ) {
             return renderFailed();
         }
 
-        // Buat ID session baru setelah login berhasil.
         req.session.regenerate(error => {
             if (error) {
                 return next(error);
             }
 
-            req.session.userId = user.id;
+            req.session.userId = userDoc.id;
 
-            // Simpan session sebelum berpindah halaman.
             req.session.save(error => {
                 if (error) {
                     return next(error);
@@ -333,5 +343,8 @@ router.post(
 
 module.exports = {
     authRoutes: router,
-    requirePetugas
+    requirePetugas,
+    requirePengelola,
+    verifyCsrf,
+    csrfToken
 };

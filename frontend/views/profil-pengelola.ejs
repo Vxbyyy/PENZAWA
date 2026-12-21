@@ -3,115 +3,528 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Profil Pengelola | SIPERA</title>
+    <title>Profil Pengelola | PENZAWA</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/profil-pengelola.css">
 </head>
 
 <body>
 
-<nav class="navbar-sipera">
-    <a href="/admin" class="brand">
-        <div class="brand-icon">۞</div>
-        <div>
-            SIPERA
-            <div class="brand-subtitle">Sistem Informasi Pengelolaan Wakaf</div>
-        </div>
-    </a>
+    <header class="profile-header">
+        <a href="/admin" class="brand">
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=original"
+                alt="Logo Kementerian Agama"
+                class="brand-logo"
+            >
 
-    <div class="navbar-right">
-        <span>Panel Pengelola</span>
-        <div class="user-icon">P</div>
-    </div>
-</nav>
+            <span class="brand-text">
+                <strong>PENZAWA</strong>
+                <small>Pengelolaan Data Wakaf</small>
+            </span>
+        </a>
+    </header>
 
-<main class="profile-container">
+    <main class="profile-container">
 
-    <div class="page-heading">
-        <a href="/admin" class="back-link">← Kembali ke Dashboard</a>
-        <h1>Profil Pengelola</h1>
-        <p>Informasi akun yang digunakan untuk mengakses sistem SIPERA.</p>
-    </div>
+        <div class="page-heading">
+            <h1>Profil Pengelola</h1>
 
-    <section class="profile-card">
-
-        <div class="profile-cover">
-            <div class="profile-avatar">P</div>
+            <p>
+                Informasi akun yang digunakan untuk mengelola data
+                penyelenggaraan zakat dan wakaf.
+            </p>
         </div>
 
-        <div class="profile-content">
+        <section class="profile-card">
 
-            <div class="profile-heading">
-                <div>
-                    <span class="profile-label">AKUN PENGELOLA</span>
-                    <h2><%= user ? user.nama : 'Pengelola Penzawa' %></h2>
-                    <p>Pengelola Penyelenggaraan Zakat dan Wakaf</p>
+            <div class="profile-cover"></div>
+
+            <div class="profile-content">
+
+                <!-- FOTO DAN IDENTITAS -->
+                <div class="profile-top">
+
+                    <div class="avatar-section">
+
+                        <div class="profile-avatar">
+
+                            <img
+                                id="profile-image"
+                                src="<%= user && (user.fotoProfil || user.foto_profil)
+                                    ? (user.fotoProfil || user.foto_profil)
+                                    : '' %>"
+                                alt="Foto profil pengelola"
+                                <%= user && (user.fotoProfil || user.foto_profil)
+                                    ? ''
+                                    : 'hidden' %>
+                            >
+
+                            <span
+                                id="profile-initial"
+                                <%= user && (user.fotoProfil || user.foto_profil)
+                                    ? 'hidden'
+                                    : '' %>
+                            >
+                                <%= user && user.nama
+                                    ? user.nama.charAt(0).toUpperCase()
+                                    : 'P' %>
+                            </span>
+
+                        </div>
+
+                        <label
+                            for="profile-upload"
+                            class="change-photo-button"
+                            id="change-photo-label"
+                            hidden
+                        >
+                            Ubah Foto
+                        </label>
+
+                        <input
+                            type="file"
+                            id="profile-upload"
+                            name="fotoProfil"
+                            accept="image/png, image/jpeg, image/webp"
+                            form="profile-form"
+                            disabled
+                            hidden
+                        >
+
+                        <small class="photo-hint" id="photo-hint" hidden>
+                            JPG, PNG, atau WEBP. Maksimal 2 MB.
+                        </small>
+
+                        <p
+                            id="photo-error"
+                            class="photo-error"
+                            aria-live="polite"
+                        ></p>
+
+                    </div>
+
+                    <div class="profile-heading">
+
+                        <span class="profile-label">
+                            AKUN PENGELOLA
+                        </span>
+
+                        <h2 id="profile-name-heading">
+                            <%= user ? user.nama : 'Pengelola PENZAWA' %>
+                        </h2>
+
+                        <p>
+                            Pengelola Penyelenggaraan Zakat dan Wakaf
+                        </p>
+
+                        <span class="status-badge">
+                            <span></span>
+                            Akun Aktif
+                        </span>
+
+                    </div>
+
                 </div>
 
-                <span class="status-badge">
-                    <span></span> Akun Aktif
-                </span>
+                <div class="profile-divider"></div>
+
+                <!-- INFORMASI AKUN -->
+                <section class="account-information">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Informasi Akun</h3>
+                            <p>
+                                Informasi identitas akun pengelola PENZAWA.
+                            </p>
+                        </div>
+                    </div>
+
+                    <% if (typeof success !== 'undefined' && success) { %>
+                        <p class="profile-message success-message">
+                            <%= success %>
+                        </p>
+                    <% } %>
+
+                    <% if (typeof error !== 'undefined' && error) { %>
+                        <p class="profile-message error-message">
+                            <%= error %>
+                        </p>
+                    <% } %>
+
+                    <form
+                        id="profile-form"
+                        action="/admin/profil"
+                        method="POST"
+                        enctype="multipart/form-data"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="_csrf"
+                            value="<%= csrfToken %>"
+                        >
+
+                        <div class="information-grid">
+
+                            <!-- NAMA PENGELOLA -->
+                            <div class="information-item">
+                                <label>Nama Pengelola</label>
+
+                                <strong id="nama-display">
+                                    <%= user ? user.nama : '-' %>
+                                </strong>
+
+                                <input
+                                    type="text"
+                                    id="nama"
+                                    name="nama"
+                                    value="<%= user ? user.nama : '' %>"
+                                    maxlength="150"
+                                    autocomplete="name"
+                                    required
+                                    hidden
+                                >
+                            </div>
+
+                            <!-- USERNAME -->
+                            <div class="information-item">
+                                <label>Username</label>
+
+                                <strong id="username-display">
+                                    <%= user ? user.username : '-' %>
+                                </strong>
+
+                                <input
+                                    type="text"
+                                    id="username"
+                                    name="username"
+                                    value="<%= user ? user.username : '' %>"
+                                    minlength="3"
+                                    maxlength="80"
+                                    pattern="[a-zA-Z0-9._-]+"
+                                    title="Username hanya boleh berisi huruf, angka, titik, garis bawah, dan tanda hubung."
+                                    autocomplete="username"
+                                    required
+                                    hidden
+                                >
+                            </div>
+
+                            <!-- HAK AKSES -->
+                            <div class="information-item">
+                                <span>Hak Akses</span>
+                                <strong>Pengelola PENZAWA</strong>
+                            </div>
+
+                            <!-- STATUS AKUN -->
+                            <div class="information-item">
+                                <span>Status Akun</span>
+                                <strong class="active-text">Aktif</strong>
+                            </div>
+
+                        </div>
+
+                        <!-- TOMBOL AKSI -->
+                        <div class="profile-actions">
+
+                            <a href="/admin" class="btn-back">
+                                ← Kembali ke Dashboard
+                            </a>
+
+                            <div class="profile-form-actions">
+
+                                <button
+                                    type="button"
+                                    class="btn-edit"
+                                    id="edit-profile"
+                                >
+                                    Edit Profil
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn-cancel"
+                                    id="cancel-edit"
+                                    hidden
+                                >
+                                    Batal
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    class="btn-save"
+                                    id="save-profile"
+                                    hidden
+                                >
+                                    Simpan Perubahan
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <div class="profile-divider"></div>
+
+                <!-- INFORMASI HAK AKSES -->
+                <div class="access-information">
+
+                    <div class="access-icon">✓</div>
+
+                    <div>
+                        <strong>Hak Akses Pengelolaan PENZAWA</strong>
+
+                        <p>
+                            Akun ini digunakan untuk mengelola informasi
+                            objek wakaf, memperbarui data, serta memeriksa
+                            kelengkapan informasi objek wakaf di Kota Parepare.
+                        </p>
+                    </div>
+
+                </div>
+
             </div>
+        </section>
 
-            <div class="profile-divider"></div>
+        <footer class="profile-footer">
+            <strong>PENZAWA</strong> · Pengelolaan Data Wakaf
+            <br>
+            Kantor Kementerian Agama Kota Parepare
+        </footer>
 
-            <h3>Informasi Akun</h3>
+    </main>
 
-            <div class="information-grid">
+    <script>
+        const profileForm = document.getElementById('profile-form');
 
-                <div class="information-item">
-                    <span>Nama Pengelola</span>
-                    <strong><%= user ? user.nama : '-' %></strong>
-                </div>
+        const editButton = document.getElementById('edit-profile');
+        const cancelButton = document.getElementById('cancel-edit');
+        const saveButton = document.getElementById('save-profile');
 
-                <div class="information-item">
-                    <span>Username</span>
-                    <strong><%= user ? user.username : '-' %></strong>
-                </div>
+        const nameInput = document.getElementById('nama');
+        const usernameInput = document.getElementById('username');
 
-                <div class="information-item">
-                    <span>Hak Akses</span>
-                    <strong>Pengelola Penzawa</strong>
-                </div>
+        const nameDisplay = document.getElementById('nama-display');
+        const usernameDisplay = document.getElementById('username-display');
 
-                <div class="information-item">
-                    <span>Status Akun</span>
-                    <strong class="active-text">Aktif</strong>
-                </div>
+        const nameHeading = document.getElementById('profile-name-heading');
 
-            </div>
+        const uploadInput = document.getElementById('profile-upload');
+        const uploadLabel = document.getElementById('change-photo-label');
+        const photoHint = document.getElementById('photo-hint');
 
-            <div class="profile-divider"></div>
+        const profileImage = document.getElementById('profile-image');
+        const profileInitial = document.getElementById('profile-initial');
+        const photoError = document.getElementById('photo-error');
 
-            <div class="access-information">
-                <div class="access-icon">✓</div>
-                <div>
-                    <strong>Akses Pengelolaan SIPERA</strong>
-                    <p>
-                        Akun ini memiliki akses untuk mengelola informasi
-                        objek wakaf melalui sistem SIPERA.
-                    </p>
-                </div>
-            </div>
+        const originalName = nameInput.value;
+        const originalUsername = usernameInput.value;
+        const originalPhoto = profileImage.getAttribute('src');
 
-            <div class="profile-actions">
-                <a href="/admin" class="btn-back">Kembali ke Dashboard</a>
-            </div>
+        let currentPreviewUrl = null;
+        let isEditing = false;
 
-        </div>
-    </section>
+        // Mengaktifkan atau menonaktifkan mode edit.
+        function setEditMode(enabled) {
+            isEditing = enabled;
 
-    <footer class="profile-footer">
-        SIPERA - Sistem Informasi Pengelolaan Wakaf
-        <br>
-        Kantor Kementerian Agama Kota Parepare
-    </footer>
+            nameDisplay.hidden = enabled;
+            usernameDisplay.hidden = enabled;
 
-</main>
+            nameInput.hidden = !enabled;
+            usernameInput.hidden = !enabled;
+
+            uploadLabel.hidden = !enabled;
+            photoHint.hidden = !enabled;
+
+            uploadInput.disabled = !enabled;
+
+            editButton.hidden = enabled;
+            cancelButton.hidden = !enabled;
+
+            if (!enabled) {
+                saveButton.hidden = true;
+            }
+        }
+
+        // Memeriksa apakah terdapat perubahan data.
+        function checkChanges() {
+            const nameChanged = nameInput.value.trim() !== originalName.trim();
+
+            const usernameChanged =
+                usernameInput.value.trim() !== originalUsername.trim();
+
+            const photoChanged = uploadInput.files.length > 0;
+
+            saveButton.hidden = !(
+                nameChanged ||
+                usernameChanged ||
+                photoChanged
+            );
+        }
+
+        // Memperbarui tampilan nama.
+        function updateNamePreview() {
+            const nama = nameInput.value.trim();
+
+            nameHeading.textContent = nama || 'Pengelola PENZAWA';
+            nameDisplay.textContent = nama || '-';
+
+            if (profileInitial.hidden === false) {
+                profileInitial.textContent = nama
+                    ? nama.charAt(0).toUpperCase()
+                    : 'P';
+            }
+        }
+
+        // Memperbarui tampilan username.
+        function updateUsernamePreview() {
+            usernameDisplay.textContent =
+                usernameInput.value.trim() || '-';
+        }
+
+        // Tombol Edit Profil.
+        editButton.addEventListener('click', function () {
+            setEditMode(true);
+            nameInput.focus();
+        });
+
+        // Tombol Batal.
+        cancelButton.addEventListener('click', function () {
+            nameInput.value = originalName;
+            usernameInput.value = originalUsername;
+
+            uploadInput.value = '';
+
+            photoError.textContent = '';
+
+            if (currentPreviewUrl) {
+                URL.revokeObjectURL(currentPreviewUrl);
+                currentPreviewUrl = null;
+            }
+
+            profileImage.src = originalPhoto;
+
+            if (originalPhoto) {
+                profileImage.hidden = false;
+                profileInitial.hidden = true;
+            } else {
+                profileImage.hidden = true;
+                profileInitial.hidden = false;
+            }
+
+            nameDisplay.textContent = originalName || '-';
+            usernameDisplay.textContent = originalUsername || '-';
+
+            nameHeading.textContent =
+                originalName || 'Pengelola PENZAWA';
+
+            profileInitial.textContent = originalName
+                ? originalName.charAt(0).toUpperCase()
+                : 'P';
+
+            setEditMode(false);
+        });
+
+        // Perubahan nama.
+        nameInput.addEventListener('input', function () {
+            updateNamePreview();
+            checkChanges();
+        });
+
+        // Perubahan username.
+        usernameInput.addEventListener('input', function () {
+            updateUsernamePreview();
+            checkChanges();
+        });
+
+        // Pratinjau foto profil.
+        uploadInput.addEventListener('change', function () {
+            const file = this.files[0];
+
+            photoError.textContent = '';
+
+            if (!file) {
+                checkChanges();
+                return;
+            }
+
+            const allowedTypes = [
+                'image/jpeg',
+                'image/png',
+                'image/webp'
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                photoError.textContent =
+                    'Format gambar harus JPG, PNG, atau WEBP.';
+
+                this.value = '';
+                checkChanges();
+                return;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                photoError.textContent =
+                    'Ukuran gambar maksimal 2 MB.';
+
+                this.value = '';
+                checkChanges();
+                return;
+            }
+
+            if (currentPreviewUrl) {
+                URL.revokeObjectURL(currentPreviewUrl);
+            }
+
+            currentPreviewUrl = URL.createObjectURL(file);
+
+            profileImage.src = currentPreviewUrl;
+            profileImage.hidden = false;
+            profileInitial.hidden = true;
+
+            checkChanges();
+        });
+
+        // Validasi sebelum formulir dikirim.
+        profileForm.addEventListener('submit', function (event) {
+            const username = usernameInput.value.trim();
+
+            const usernamePattern = /^[a-zA-Z0-9._-]{3,80}$/;
+
+            if (!isEditing || saveButton.hidden) {
+                event.preventDefault();
+                return;
+            }
+
+            if (!usernamePattern.test(username)) {
+                event.preventDefault();
+
+                alert(
+                    'Username harus 3–80 karakter dan hanya boleh berisi huruf, angka, titik, garis bawah, atau tanda hubung.'
+                );
+
+                usernameInput.focus();
+                return;
+            }
+
+            if (!nameInput.value.trim()) {
+                event.preventDefault();
+
+                alert('Nama pengelola tidak boleh kosong.');
+                nameInput.focus();
+            }
+        });
+
+        // Kondisi awal halaman: hanya menampilkan informasi.
+        setEditMode(false);
+    </script>
 
 </body>
 </html>

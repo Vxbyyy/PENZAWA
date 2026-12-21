@@ -24,36 +24,46 @@
     <header class="dashboard-header">
         <div class="page-container header-content">
 
-            <a class="brand" href="/admin">
-                <span class="brand-icon" aria-hidden="true">P</span>
+        <a class="brand" href="/admin">
+            <span class="brand-icon">
+                <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=original"
+                    alt="Logo Kementerian Agama"
+                    class="brand-logo"
+                >
+            </span>
 
-                <span>
-                    <strong>PENZAWA</strong>
-                    <small>Pengelolaan Data Wakaf</small>
-                </span>
-            </a>
+            <span>
+                <strong>PENZAWA PAREPARE</strong>
+                <small>Penyelenggara zakat dan wakaf</small>
+            </span>
+        </a>
 
-            <nav class="desktop-nav" aria-label="Navigasi pengelola">
-                <a href="#ringkasan">Dashboard</a>
-                <a href="#data-wakaf">Data Wakaf</a>
-                <a href="/admin/profil">Profil</a>
-                <a href="/">Beranda Publik</a>
-            </nav>
+<nav class="desktop-nav" aria-label="Navigasi pengelola">
+    <a href="#ringkasan">Dashboard</a>
+    <a href="#data-wakaf">Data Wakaf</a>
+
+    <a href="/admin/profil">Profil</a>
+    <a href="/">Beranda Publik</a>
+</nav>
 
             <div class="header-account">
-                <span class="role-badge">Pengelola</span>
 
-                <form action="/logout" method="post">
-                    <input
-                        type="hidden"
-                        name="_csrf"
-                        value="<%= csrfToken %>"
-                    >
+            <form
+                action="/logout"
+                method="post"
+                onsubmit="return confirm('Apakah Anda yakin ingin keluar dari akun PENZAWA?')"
+            >
+                <input
+                    type="hidden"
+                    name="_csrf"
+                    value="<%= csrfToken %>"
+                >
 
-                    <button class="logout-button" type="submit">
-                        Keluar
-                    </button>
-                </form>
+                <button class="logout-button" type="submit">
+                    Keluar
+                </button>
+            </form>
             </div>
 
         </div>
@@ -69,47 +79,47 @@
                     DASHBOARD PENGELOLA
                 </span>
 
-                <span class="identity-region">
-                    KOTA PAREPARE
-                </span>
             </div>
 
-            <div class="identity-main">
+<div class="identity-main">
 
-                <span class="identity-avatar" aria-hidden="true">
-                    <%= user.nama.charAt(0).toUpperCase() %>
-                </span>
+    <div class="identity-avatar">
 
-                <div>
-                    <h1>Selamat Datang, <%= user.nama %></h1>
+        <% if (user.fotoProfil || user.foto_profil) { %>
 
-                    <p>
-                        Pengelolaan Data Penyelenggaraan Zakat dan Wakaf
-                    </p>
+            <img
+                src="<%= user.fotoProfil || user.foto_profil %>"
+                alt="Foto profil <%= user.nama %>"
+                class="identity-avatar-image"
+            >
 
-                    <span>
-                        Kantor Kementerian Agama Kota Parepare
-                    </span>
-                </div>
+        <% } else { %>
 
-            </div>
+            <span>
+                <%= user.nama
+                    ? user.nama.charAt(0).toUpperCase()
+                    : 'P' %>
+            </span>
 
-            <div class="identity-access">
-                <span>Anda masuk sebagai Pengelola Penzawa</span>
-                <a href="/admin/profil">Lihat profil akun →</a>
-            </div>
+        <% } %>
+
+    </div>
+
+    <div>
+        <h1>Selamat Datang, <%= user.nama %></h1>
+
+        <p>
+            Pengelolaan Data Penyelenggaraan Zakat dan Wakaf
+        </p>
+
+        <span>
+            Kantor Kementerian Agama Kota Parepare
+        </span>
+    </div>
+
+</div>
 
         </section>
-
-        <!-- INFORMASI PENGEMBANGAN -->
-        <div class="development-notice">
-            <strong>Informasi pengembangan</strong>
-            <p>
-                Dashboard saat ini menggunakan data awal untuk
-                pengembangan tampilan. Integrasi pengelolaan data
-                dengan database akan dilanjutkan pada tahap berikutnya.
-            </p>
-        </div>
 
         <!-- STATISTIK -->
         <section class="stats-grid" aria-label="Ringkasan data wakaf">
@@ -161,15 +171,37 @@
 
         </section>
 
+        <!-- MANAJEMEN PETUGAS -->
+<% if (user.role === 'pengelola') { %>
+
+    <section class="add-section">
+
+        <a
+            href="/admin/petugas"
+            class="add-button"
+        >
+            <span class="add-icon" aria-hidden="true">+</span>
+
+            <span class="add-copy">
+                <strong>Manajemen Petugas</strong>
+                <small>
+                    Tambahkan dan kelola akun petugas PENZAWA
+                </small>
+            </span>
+
+            <span class="add-arrow" aria-hidden="true">›</span>
+        </a>
+
+    </section>
+
+<% } %>
+
         <!-- DAFTAR OBJEK WAKAF -->
         <section id="data-wakaf" class="data-section">
 
             <div class="section-heading">
                 <div>
                     <h2>Daftar Objek Wakaf</h2>
-                    <span class="region-label">
-                        Data objek wakaf Kota Parepare
-                    </span>
                 </div>
             </div>
 
@@ -196,52 +228,6 @@
                 <button type="submit">Cari</button>
 
             </form>
-
-            <!-- FILTER -->
-            <div class="filter-row">
-
-                <div class="filter-group">
-                    <label for="filter-kelurahan">Kelurahan</label>
-
-                    <select id="filter-kelurahan" data-filter-field="kelurahan">
-                        <option value="">Semua Kelurahan</option>
-
-                        <% [...new Set(objekWakaf.map(o => o.kelurahan).filter(Boolean))].forEach(kelurahan => { %>
-                            <option value="<%= kelurahan %>">
-                                <%= kelurahan %>
-                            </option>
-                        <% }) %>
-                    </select>
-                </div>
-
-                <div class="filter-group">
-                    <label for="filter-kecamatan">Kecamatan</label>
-
-                    <select id="filter-kecamatan" data-filter-field="kecamatan">
-                        <option value="">Semua Kecamatan</option>
-
-                        <% [...new Set(objekWakaf.map(o => o.kecamatan).filter(Boolean))].forEach(kecamatan => { %>
-                            <option value="<%= kecamatan %>">
-                                <%= kecamatan %>
-                            </option>
-                        <% }) %>
-                    </select>
-                </div>
-
-                <div class="filter-group">
-                    <label for="filter-peruntukan">Peruntukan</label>
-
-                    <select id="filter-peruntukan" data-filter-field="peruntukan">
-                        <option value="">Semua Peruntukan</option>
-
-                        <% [...new Set(objekWakaf.map(o => o.peruntukan).filter(Boolean))].forEach(peruntukan => { %>
-                            <option value="<%= peruntukan %>">
-                                <%= peruntukan %>
-                            </option>
-                        <% }) %>
-                    </select>
-                </div>
-
             </div>
 
             <!-- JUDUL HASIL -->
@@ -249,18 +235,7 @@
 
                 <div>
                     <h2>Data Terdaftar</h2>
-                    <span class="region-label">
-                        Informasi objek wakaf
-                    </span>
                 </div>
-
-                <button
-                    id="reset-search"
-                    class="text-button"
-                    type="button"
-                >
-                    Reset Filter
-                </button>
 
             </div>
 
@@ -388,7 +363,7 @@
                         <div class="card-actions">
 
                             <a
-                                href="/admin/wakaf/<%= objek.id %>/edit"
+                                href="/admin/wakaf/edit/<%= objek.id %>"
                                 class="action-button edit-button"
                                 title="Edit data"
                                 aria-label="Edit <%= objek.nama %>"
@@ -451,7 +426,7 @@
 
     <!-- FOOTER -->
     <footer class="dashboard-footer">
-        PENZAWA · Panel Pengelola Data Wakaf Kota Parepare
+        PENZAWA · Portal Pengelola Data Wakaf Kota Parepare
     </footer>
 
     <!-- NAVIGASI SELULER -->

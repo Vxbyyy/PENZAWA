@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/tambah-petugas.css">
+</head>
+
+<body class="petugas-page">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+        <div class="page-container header-content">
+
+            <a class="brand" href="/admin">
+                <span class="brand-icon">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png"
+                        alt="Logo Kementerian Agama"
+                        class="brand-logo"
+                    >
+                </span>
+
+                <span class="brand-text">
+                    <strong>PENZAWA PAREPARE</strong>
+                    <small>Pengelolaan Data Wakaf</small>
+                </span>
+            </a>
+
+        </div>
+    </header>
+
+    <main class="petugas-container">
+
+        <!-- BREADCRUMB -->
+        <div class="petugas-breadcrumb">
+            <a href="/admin">Dashboard</a>
+            <span>›</span>
+            <a href="/admin/petugas">Manajemen Petugas</a>
+            <span>›</span>
+            <span>Tambah Petugas</span>
+        </div>
+
+        <!-- JUDUL HALAMAN -->
+        <section class="petugas-heading">
+            <div>
+                <h1>Tambah Petugas</h1>
+                <p>
+                    Buat akun baru untuk petugas yang akan menggunakan sistem PENZAWA.
+                </p>
+            </div>
+        </section>
+
+        <!-- FORMULIR -->
+        <div class="petugas-form-container">
+
+            <div class="petugas-form-card">
+
+                <div class="petugas-form-intro">
+                    <h2>Informasi Akun Petugas</h2>
+                    <p>
+                        Lengkapi formulir berikut untuk membuat akun petugas baru.
+                    </p>
+                </div>
+
+                <% if (error) { %>
+                    <div class="petugas-alert petugas-alert-error" role="alert">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <form
+                    action="/admin/petugas/tambah"
+                    method="POST"
+                >
+
+                    <input
+                        type="hidden"
+                        name="_csrf"
+                        value="<%= csrfToken %>"
+                    >
+
+                    <div class="petugas-form-group">
+                        <label for="nama">
+                            Nama Lengkap <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nama"
+                            name="nama"
+                            placeholder="Masukkan nama lengkap petugas"
+                            maxlength="150"
+                            value="<%= data.nama %>"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="petugas-form-group">
+                        <label for="username">
+                            Username <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Buat username untuk login"
+                            maxlength="80"
+                            value="<%= data.username %>"
+                            autocomplete="username"
+                            required
+                        >
+
+                        <small>
+                            Gunakan huruf, angka, titik, garis bawah, atau tanda hubung.
+                        </small>
+                    </div>
+
+                    <div class="petugas-form-group">
+                        <label for="password">
+                            Password <span>*</span>
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Masukkan password"
+                            minlength="8"
+                            maxlength="200"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <small>
+                            Password minimal terdiri dari 8 karakter.
+                        </small>
+                    </div>
+
+                    <div class="petugas-form-group">
+                        <label for="konfirmasiPassword">
+                            Konfirmasi Password <span>*</span>
+                        </label>
+
+                        <input
+                            type="password"
+                            id="konfirmasiPassword"
+                            name="konfirmasiPassword"
+                            placeholder="Masukkan ulang password"
+                            minlength="8"
+                            maxlength="200"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <!-- INFORMASI HAK AKSES -->
+                    <div class="petugas-role-info">
+                        <span class="petugas-role-info-icon" aria-hidden="true">
+                            ⓘ
+                        </span>
+
+                        <div>
+                            <strong>Hak Akses Petugas</strong>
+                            <p>
+                                Akun yang dibuat melalui formulir ini otomatis
+                                memiliki peran sebagai petugas dan status akun aktif.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- TOMBOL -->
+                    <div class="petugas-form-actions">
+
+                        <a
+                            href="/admin/petugas"
+                            class="petugas-button petugas-button-secondary"
+                        >
+                            Batal
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="petugas-button"
+                        >
+                            Simpan Petugas
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="petugas-footer">
+        PENZAWA · Portal Pengelola Data Wakaf Kota Parepare
+    </footer>
+
+</body>
+</html>
