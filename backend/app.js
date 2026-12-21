@@ -6,7 +6,7 @@ require('dotenv').config({
 
 const express = require('express');
 const session = require('express-session');
-
+const FirestoreSessionStore = require('./config/sessionStore');
 const publicController = require('./controllers/publicController');
 
 const {
@@ -16,6 +16,7 @@ const {
 const wakafRoutes = require('./routes/wakafRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 3000;
 
 // Lokasi frontend sejajar dengan folder backend.
@@ -46,15 +47,17 @@ if (
 }
 
 // Session harus dipasang sebelum route yang membutuhkannya.
+// Session persisten menggunakan Firestore.
 app.use(session({
     name: 'sipera.sid',
+    store: new FirestoreSessionStore(),
     secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
         sameSite: 'lax',
-        secure: false,
+        secure: process.env.NODE_ENV === 'production',
         maxAge: 2 * 60 * 60 * 1000
     }
 }));
@@ -85,7 +88,7 @@ app.use((error, req, res, next) => {
         'Terjadi kesalahan. Periksa pesan di terminal.'
     );
 });
-// Menjalankan server PENZAWA.
+// Menjalankan server PENZAWA secara lokal.
 function startServer() {
     const server = app.listen(PORT, () => {
         console.log(`Server berjalan di http://localhost:${PORT}`);
@@ -102,4 +105,10 @@ function startServer() {
     });
 }
 
-startServer();
+// Server hanya dijalankan ketika aplikasi dibuka secara langsung.
+// Pada Vercel, Express app akan diekspor sebagai handler.
+if (require.main === module) {
+    startServer();
+}
+
+module.exports = app;

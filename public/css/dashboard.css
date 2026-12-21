@@ -1,0 +1,1272 @@
+
+/* =========================================
+   DASAR DAN PENGATURAN WARNA
+========================================= */
+
+:root {
+    --green: #075443;
+    --dark: #043c30;
+    --mint: #cef8e8;
+    --bright: #6af0bd;
+    --background: #f7f7fc;
+    --white: #ffffff;
+    --text: #173f35;
+    --muted: #6a7b74;
+    --border: #e7ece9;
+    --radius: 18px;
+    --shadow: 0 4px 18px rgb(20 65 47 / 5%);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 90% 5%, #dff8ee 0, transparent 380px),
+        var(--background);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+}
+
+p {
+    color: var(--muted);
+}
+
+.page-container {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: clamp(40px, 6vw, 135px);
+}
+
+/* =========================================
+   HEADER DAN NAVIGASI
+========================================= */
+
+.dashboard-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgb(250 250 255 / 96%);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 100px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brand strong,
+.brand small {
+    display: block;
+}
+
+.brand strong {
+    color: var(--green);
+    font-size: 25px;
+    letter-spacing: 0.02em;
+}
+
+.brand small {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 18px;
+}
+
+.desktop-nav a {
+    transition: color 0.2s ease;
+}
+
+.desktop-nav a:hover {
+    color: #11916b;
+}
+
+.header-account {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-account form {
+    margin: 0;
+}
+
+.logout-button {
+    min-height: 42px;
+    padding: 9px 15px;
+    border: 1px solid #eadcde;
+    border-radius: 10px;
+    background: #fff5f5;
+    color: #963842;
+    font-size: 15px;
+}
+
+.logout-button:hover {
+    background: #ffe8e8;
+}
+
+/* =========================================
+   IDENTITAS PENGELOLA
+========================================= */
+
+.identity-panel {
+    margin-top: 18px;
+    padding: 22px 25px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at right bottom, #12684e, transparent 55%),
+        var(--dark);
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+.identity-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 12px;
+}
+
+.mode-badge {
+    padding: 6px 13px;
+    border-radius: 25px;
+    background: var(--mint);
+    color: #07513b;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.identity-main {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.identity-main > div {
+    min-width: 0;
+}
+
+.identity-avatar {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid #72c7a338;
+    border-radius: 15px;
+    background: #ffffff10;
+    color: #a0f5cf;
+    font-size: 28px;
+    font-weight: 700;
+}
+/* FOTO PROFIL PENGELOLA DI DASHBOARD */
+.identity-avatar-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.identity-main h1 {
+    margin-bottom: 5px;
+    font-size: clamp(27px, 3vw, 36px);
+    overflow-wrap: anywhere;
+}
+
+.identity-main p {
+    margin-bottom: 5px;
+    color: #c4e8d9;
+    font-size: 18px;
+}
+
+.identity-main > div > span {
+    color: #97cdb6;
+    font-size: 15px;
+}
+
+/* =========================================
+   STATISTIK
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-block: 22px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 135px;
+    padding: 20px;
+    border: 1px solid #eceef2;
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.stat-card span {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.stat-card strong {
+    color: var(--green);
+    font-size: 38px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TAMBAH OBJEK WAKAF
+========================================= */
+
+.add-section {
+    margin-block: 22px;
+}
+
+.add-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 17px 22px;
+    border: 0;
+    border-radius: 13px;
+    background: var(--green);
+    color: white;
+    text-align: left;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.add-button:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+.add-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--mint);
+    color: var(--dark);
+    font-size: 30px;
+}
+
+.add-copy {
+    min-width: 0;
+}
+
+.add-copy strong,
+.add-copy small {
+    display: block;
+}
+
+.add-copy strong {
+    font-size: 19px;
+}
+
+.add-copy small {
+    margin-top: 3px;
+    color: #b7e7d3;
+    font-size: 15px;
+}
+
+.add-arrow {
+    margin-left: auto;
+    font-size: 32px;
+    line-height: 1;
+}
+
+/* =========================================
+   PENCARIAN DAN FILTER
+========================================= */
+
+.search-panel {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 62px;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.search-icon {
+    flex-shrink: 0;
+    color: #6f8076;
+    font-size: 27px;
+}
+
+.search-panel input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 8px 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 18px;
+}
+
+.search-panel input::placeholder {
+    color: #84918b;
+    font-size: 17px;
+}
+
+.search-panel button {
+    min-height: 44px;
+    padding: 9px 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--green);
+    color: white;
+    font-size: 16px;
+}
+
+.search-panel button:hover {
+    background: var(--dark);
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-block: 17px 25px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.filter-group label {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.filter-group select {
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.filter-group select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgb(7 84 67 / 9%);
+}
+
+/* =========================================
+   JUDUL BAGIAN
+========================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.section-heading > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.result-text {
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   DAFTAR OBJEK WAKAF
+========================================= */
+
+.object-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.object-card {
+    position: relative;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.object-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgb(20 65 47 / 10%);
+}
+
+.object-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.object-placeholder {
+    display: grid;
+    place-items: center;
+    width: 95px;
+    height: 95px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #d4efe3, #aed2bf);
+    color: #54866b;
+    font-size: 42px;
+}
+
+.object-placeholder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.object-title {
+    min-width: 0;
+    flex: 1;
+}
+
+.object-title h3 {
+    margin: 6px 0;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.object-title h3 a:hover {
+    color: #16906d;
+}
+
+.object-title p {
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.object-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    color: #4f695b;
+    font-size: 14px;
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #e9ebfc;
+    color: #53615c;
+    font-size: 13px;
+}
+
+.document-data {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 15px 17px;
+    border-radius: 10px;
+    background: #f3f2fd;
+}
+
+.document-data > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.document-data span {
+    color: #7b847f;
+    font-size: 13px;
+}
+
+.document-data strong {
+    color: #284b3b;
+    font-size: 15px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.status-grid > div {
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #e7ece8;
+    border-radius: 9px;
+    background: #fafcfb;
+}
+
+.status-grid span,
+.status-grid strong {
+    display: block;
+}
+
+.status-grid span {
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status-grid strong {
+    color: #82622c;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.record-details {
+    margin-top: 13px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: #f8f8fc;
+    color: #536a5d;
+    font-size: 14px;
+}
+
+.record-details summary {
+    cursor: pointer;
+}
+
+.record-details p {
+    margin: 12px 0 0;
+    color: var(--muted);
+}
+
+/* =========================================
+   TOMBOL EDIT DAN HAPUS
+========================================= */
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.delete-form {
+    display: flex;
+    margin: 0;
+}
+
+.action-button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    font-size: 19px;
+    transition: background 0.2s ease;
+}
+
+.edit-button {
+    background: #e9ecfd;
+    color: var(--green);
+}
+
+.edit-button:hover {
+    background: #d9e0fb;
+}
+
+.delete-button {
+    background: #ffe0e1;
+    color: #a33742;
+}
+
+.delete-button:hover {
+    background: #ffc9cc;
+}
+
+/* =========================================
+   KEADAAN KOSONG DAN CATATAN
+========================================= */
+
+.empty-state {
+    padding: 35px 22px;
+    border: 1px dashed #d6dfd8;
+    border-radius: 16px;
+    background: white;
+    text-align: center;
+}
+
+.empty-state h3 {
+    margin-bottom: 12px;
+    font-size: 23px;
+}
+
+.empty-state p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.data-note {
+    margin-block: 22px;
+    padding: 19px;
+    border-radius: 15px;
+    background: #eeeffb;
+}
+
+.data-note strong {
+    font-size: 16px;
+}
+
+.data-note p {
+    margin: 7px 0 0;
+    color: #6c7b70;
+    font-size: 15px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.dashboard-footer {
+    margin-top: 28px;
+    padding: 30px 20px;
+    border-top: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    text-align: center;
+    font-size: 15px;
+}
+
+.bottom-nav {
+    display: none;
+}
+
+/* =========================================
+   AKSESIBILITAS
+========================================= */
+
+.sr-only,
+.skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.skip-link:focus {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 100;
+    width: auto;
+    height: auto;
+    padding: 12px;
+    background: white;
+    clip-path: none;
+}
+
+:focus-visible {
+    outline: 3px solid #29a87c;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (min-width: 768px) and (max-width: 1000px) {
+    .page-container {
+        padding-inline: 30px;
+    }
+
+    .object-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   RESPONSIVE HP
+========================================= */
+
+@media (max-width: 767px) {
+    body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .page-container {
+        padding-inline: 18px;
+    }
+
+    /* HEADER */
+
+    .header-content {
+        min-height: 75px;
+        gap: 10px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand strong {
+        font-size: 20px;
+    }
+
+    .brand small {
+        font-size: 12px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .header-account {
+        gap: 7px;
+    }
+
+    .logout-button {
+        min-height: 39px;
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    /* IDENTITAS */
+
+    .identity-panel {
+        margin-top: 15px;
+        padding: 17px;
+        border-radius: 15px;
+    }
+
+    .identity-top {
+        margin-bottom: 18px;
+    }
+
+    .mode-badge {
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+
+    .identity-main {
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+.identity-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 26px;
+}
+
+    .identity-main h1 {
+        margin-bottom: 6px;
+        font-size: 25px;
+    }
+
+    .identity-main p {
+        font-size: 16px;
+    }
+
+    .identity-main > div > span {
+        font-size: 13px;
+    }
+
+    /* STATISTIK */
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+        margin-block: 20px;
+    }
+
+    .stat-card {
+        min-height: 145px;
+        padding: 19px 16px;
+        border-radius: 14px;
+    }
+
+    .stat-card span {
+        margin-bottom: 9px;
+        font-size: 15px;
+    }
+
+    .stat-card strong {
+        font-size: 37px;
+    }
+
+    /* TAMBAH DATA */
+
+    .add-section {
+        margin-block: 20px;
+    }
+
+    .add-button {
+        gap: 12px;
+        padding: 15px;
+        border-radius: 13px;
+    }
+
+    .add-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 10px;
+        font-size: 29px;
+    }
+
+    .add-copy strong {
+        font-size: 17px;
+    }
+
+    .add-copy small {
+        font-size: 13px;
+    }
+
+    .add-arrow {
+        font-size: 29px;
+    }
+
+    /* PENCARIAN */
+
+    .search-panel {
+        gap: 8px;
+        min-height: 58px;
+        padding: 8px 12px;
+        border-radius: 12px;
+    }
+
+    .search-icon {
+        font-size: 24px;
+    }
+
+    .search-panel input {
+        padding: 8px 0;
+        font-size: 16px;
+    }
+
+    .search-panel input::placeholder {
+        font-size: 14px;
+    }
+
+    .search-panel button {
+        min-height: 42px;
+        padding: 8px 13px;
+        font-size: 14px;
+    }
+
+    .filter-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-block: 15px 25px;
+    }
+
+    .filter-group {
+        gap: 6px;
+    }
+
+    .filter-group label {
+        font-size: 15px;
+    }
+
+    .filter-group select {
+        min-height: 49px;
+        padding: 10px 13px;
+        font-size: 16px;
+    }
+
+    /* JUDUL BAGIAN */
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .section-heading > div {
+        gap: 7px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .result-text {
+        margin-bottom: 14px;
+        font-size: 14px;
+    }
+
+    /* DAFTAR OBJEK */
+
+    .object-list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .object-card {
+        padding: 16px;
+        border-radius: 15px;
+    }
+
+    .object-summary {
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .object-placeholder {
+        width: 75px;
+        height: 80px;
+        border-radius: 10px;
+        font-size: 34px;
+    }
+
+    .object-title h3 {
+        margin: 5px 0;
+        font-size: 21px;
+    }
+
+    .object-title p {
+        margin-bottom: 5px;
+        font-size: 15px;
+    }
+
+    .object-meta {
+        gap: 5px 9px;
+        font-size: 13px;
+    }
+
+    .category-tag {
+        padding: 4px 9px;
+        font-size: 12px;
+    }
+
+    .document-data {
+        gap: 9px;
+        padding: 13px;
+        border-radius: 9px;
+    }
+
+    .document-data span {
+        font-size: 13px;
+    }
+
+    .document-data strong {
+        font-size: 15px;
+    }
+
+    .status-grid {
+        gap: 9px;
+        margin-top: 11px;
+    }
+
+    .status-grid > div {
+        padding: 11px;
+    }
+
+    .status-grid span {
+        margin-bottom: 5px;
+        font-size: 12px;
+    }
+
+    .status-grid strong {
+        font-size: 13px;
+    }
+
+    .record-details {
+        margin-top: 11px;
+        padding: 11px 13px;
+        font-size: 14px;
+    }
+
+    /* TOMBOL AKSI */
+
+    .card-actions {
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .action-button {
+        width: 36px;
+        height: 36px;
+        min-height: 36px;
+        border-radius: 7px;
+        font-size: 19px;
+    }
+
+    /* KEADAAN KOSONG DAN CATATAN */
+
+    .empty-state {
+        padding: 30px 17px;
+    }
+
+    .empty-state h3 {
+        font-size: 21px;
+    }
+
+    .empty-state p {
+        font-size: 15px;
+    }
+
+    .data-note {
+        margin-block: 20px;
+        padding: 17px;
+    }
+
+    .data-note strong {
+        font-size: 15px;
+    }
+
+    .data-note p {
+        font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    .dashboard-footer {
+        margin-top: 25px;
+        padding: 25px 15px;
+        font-size: 13px;
+    }
+
+    /* NAVIGASI BAWAH */
+
+    .bottom-nav {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 30;
+        display: flex;
+        justify-content: space-around;
+        padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        background: rgb(252 252 255 / 97%);
+        backdrop-filter: blur(12px);
+    }
+
+    .bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-width: 60px;
+        min-height: 44px;
+        color: var(--green);
+        font-size: 11px;
+    }
+
+    .bottom-nav span {
+        font-size: 23px;
+        line-height: 1.1;
+    }
+}
+
+/* =========================================
+   HP BERLAYAR KECIL
+========================================= */
+
+@media (max-width: 360px) {
+    .page-container {
+        padding-inline: 12px;
+    }
+
+    .brand small {
+        font-size: 10px;
+    }
+
+    .identity-panel {
+        padding: 15px;
+    }
+
+    .identity-main h1 {
+        font-size: 21px;
+    }
+
+    .stat-card {
+        padding: 14px 12px;
+    }
+
+    .stat-card strong {
+        font-size: 31px;
+    }
+
+    .object-summary {
+        align-items: flex-start;
+        gap: 9px;
+    }
+
+    .object-placeholder {
+        width: 58px;
+        height: 65px;
+    }
+
+    .object-title h3 {
+        font-size: 17px;
+    }
+
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-panel {
+        gap: 5px;
+        padding-left: 9px;
+    }
+
+    .search-panel button {
+        padding-inline: 9px;
+    }
+}
+
+/* =========================================
+   PREFERENSI AKSESIBILITAS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .object-card,
+    .add-button {
+        transition: none;
+    }
+}

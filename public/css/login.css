@@ -1,0 +1,852 @@
+
+/* =========================================
+   WARNA DAN PENGATURAN DASAR
+========================================= */
+
+:root {
+    --green: #075443;
+    --dark: #043c30;
+    --mint: #cef8e8;
+    --text: #173f35;
+    --muted: #6a7b74;
+    --border: #e7ece9;
+    --background: #f7f7fc;
+    --white: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body.admin-login-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    background:
+        radial-gradient(
+            ellipse at 50% 140px,
+            #dff8ee,
+            transparent 480px
+        ),
+        var(--background);
+    color: var(--text);
+    font-family: "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.admin-login-page [hidden] {
+    display: none !important;
+}
+
+.admin-login-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.admin-login-page button,
+.admin-login-page input {
+    font: inherit;
+}
+
+.admin-login-page button {
+    cursor: pointer;
+}
+
+.admin-login-page .al-svg-library {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.admin-login-page .al-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   HEADER PENZAWA
+========================================= */
+
+.admin-login-page .al-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    min-height: 85px;
+    padding: 8px clamp(18px, 3vw, 50px);
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+    box-shadow: 0 2px 8px rgb(20 65 47 / 3%);
+}
+
+.admin-login-page .al-header-left,
+.admin-login-page .al-header-right,
+.admin-login-page .al-brand {
+    display: flex;
+    align-items: center;
+}
+
+.admin-login-page .al-header-left {
+    gap: 12px;
+}
+
+.admin-login-page .al-back-button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background);
+    color: var(--green);
+    transition: 0.2s ease;
+}
+
+.admin-login-page .al-back-button:hover {
+    background: var(--mint);
+    border-color: #b7e9d5;
+}
+
+.admin-login-page .al-back-button .al-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.admin-login-page .al-brand {
+    gap: 10px;
+    color: var(--green);
+    letter-spacing: normal;
+}
+
+.admin-login-page .al-brand-logo {
+    display: block;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.admin-login-page .al-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.admin-login-page .al-brand-text strong {
+    color: var(--green);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+}
+
+.admin-login-page .al-brand-text small {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.admin-login-page .al-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.admin-login-page .al-user-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #cce9dc;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--green);
+}
+
+.admin-login-page .al-user-icon .al-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* =========================================
+   AREA UTAMA LOGIN
+========================================= */
+
+.admin-login-page .al-main {
+    width: calc(100% - 48px);
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 35px 0 45px;
+}
+
+.admin-login-page .al-intro {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.admin-login-page .al-security-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 15px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #0b6851, var(--dark));
+    color: var(--white);
+    box-shadow: 0 5px 12px rgb(5 61 49 / 15%);
+}
+
+.admin-login-page .al-security-mark > .al-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.admin-login-page .al-mark-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    border: 4px solid #b8f7de;
+    border-radius: 50%;
+    background: #18a87b;
+}
+
+.admin-login-page .al-access-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-login-page .al-intro h1 {
+    margin: 14px 0 9px;
+    color: var(--text);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: normal;
+}
+
+.admin-login-page .al-intro p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   KARTU LOGIN
+========================================= */
+
+.admin-login-page .al-form-card {
+    width: 100%;
+    max-width: 850px;
+    min-height: auto;
+    margin: 0 auto;
+    padding: 38px 55px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 5px 20px rgb(20 65 47 / 6%);
+}
+
+/* =========================================
+   FORM LOGIN
+========================================= */
+
+.admin-login-page .al-field {
+    margin-bottom: 20px;
+}
+
+.admin-login-page .al-field label {
+    display: block;
+    margin: 0 0 9px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.admin-login-page .al-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+}
+
+.admin-login-page .al-label-row label {
+    margin: 0;
+}
+
+/* Input */
+
+.admin-login-page .al-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.admin-login-page .al-input-wrapper:focus-within {
+    border-color: #75b89f;
+    box-shadow: 0 0 0 3px #dff3e9;
+}
+
+.admin-login-page .al-input-wrapper > .al-icon {
+    position: absolute;
+    left: 15px;
+    width: 20px;
+    height: 20px;
+    color: #798780;
+    pointer-events: none;
+}
+
+.admin-login-page .al-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    padding: 12px 15px 12px 45px;
+    border: 0;
+    border-radius: inherit;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.admin-login-page .al-input-wrapper input::placeholder {
+    color: #8c9590;
+}
+
+.admin-login-page .al-password-wrapper input {
+    padding-right: 58px;
+}
+
+/* Tombol lihat password */
+
+.admin-login-page .al-toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #7b8780;
+}
+
+.admin-login-page .al-toggle-password:hover {
+    background: #e6ebe8;
+    color: var(--green);
+}
+
+.admin-login-page .al-toggle-password[aria-pressed="true"] {
+    background: #dcefe6;
+    color: var(--green);
+}
+
+/* Tombol bantuan */
+
+.admin-login-page .al-text-button {
+    min-height: 30px;
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: 14px;
+    text-align: right;
+}
+
+.admin-login-page .al-text-button:hover {
+    text-decoration: underline;
+}
+
+.admin-login-page .al-help-box {
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #edf6f0;
+    color: #446855;
+    font-size: 14px;
+}
+
+/* Informasi sesi */
+
+.admin-login-page .al-session-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 2px 0 19px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.admin-login-page .al-restricted-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    color: var(--green);
+}
+
+.admin-login-page .al-restricted-label .al-icon {
+    width: 17px;
+    height: 17px;
+}
+
+/* Tombol masuk */
+
+.admin-login-page .al-submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--green);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 3px 6px #07534215;
+    transition: background 0.2s ease;
+}
+
+.admin-login-page .al-submit-button:hover {
+    background: var(--dark);
+}
+
+.admin-login-page .al-submit-button .al-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* =========================================
+   PESAN DAN INFORMASI
+========================================= */
+
+.admin-login-page .al-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 13px;
+    border: 1px solid #efcfd4;
+    border-radius: 10px;
+    background: #fff0f2;
+    color: #a33042;
+    font-size: 15px;
+}
+
+.admin-login-page .al-error .al-icon {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+}
+
+.admin-login-page .al-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 850px;
+    margin: 18px auto 0;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+}
+
+.admin-login-page .al-information > .al-icon {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    color: #138463;
+}
+
+.admin-login-page .al-information p {
+    margin: 0;
+    color: #56675e;
+    font-size: 14px;
+}
+
+.admin-login-page .al-information strong {
+    color: #285c47;
+}
+
+/* Bantuan */
+
+.admin-login-page .al-support {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.admin-login-page .al-support p {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.admin-login-page .al-support p span {
+    color: #14654d;
+}
+
+.admin-login-page .al-support a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--green);
+    font-size: 14px;
+}
+
+.admin-login-page .al-support a:hover {
+    text-decoration: underline;
+}
+
+.admin-login-page .al-support a .al-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.admin-login-page .al-footer {
+    margin-top: auto;
+    padding: 20px 16px 25px;
+    color: #78827b;
+    text-align: center;
+    font-size: 14px;
+}
+
+.admin-login-page .al-footer > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.admin-login-page .al-footer .al-icon {
+    width: 16px;
+    height: 16px;
+    color: #39856c;
+}
+
+.admin-login-page .al-footer p {
+    margin: 4px 0 0;
+    color: #859087;
+    font-size: 13px;
+}
+
+/* =========================================
+   AKSESIBILITAS
+========================================= */
+
+.admin-login-page .al-sr-only,
+.admin-login-page .al-skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.admin-login-page .al-skip-link:focus {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    width: auto;
+    height: auto;
+    padding: 10px;
+    background: var(--white);
+    clip-path: none;
+}
+
+.admin-login-page :focus-visible {
+    outline: 3px solid #28a47a;
+    outline-offset: 3px;
+}
+
+.admin-login-page .al-input-wrapper input:focus-visible {
+    outline: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 767px) {
+    .admin-login-page .al-header {
+        min-height: 76px;
+        padding: 9px 16px;
+        gap: 10px;
+    }
+
+    .admin-login-page .al-header-left {
+        gap: 9px;
+    }
+
+    .admin-login-page .al-back-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .admin-login-page .al-brand {
+        gap: 8px;
+    }
+
+    .admin-login-page .al-brand-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .admin-login-page .al-brand-text strong {
+        font-size: 20px;
+    }
+
+    .admin-login-page .al-brand-text small {
+        font-size: 13px;
+    }
+
+    .admin-login-page .al-header-right {
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .admin-login-page .al-user-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .admin-login-page .al-main {
+        width: calc(100% - 32px);
+        max-width: 700px;
+        padding: 28px 0;
+    }
+
+    .admin-login-page .al-intro {
+        margin-bottom: 22px;
+    }
+
+    .admin-login-page .al-security-mark {
+        width: 54px;
+        height: 54px;
+    }
+
+    .admin-login-page .al-intro h1 {
+        font-size: 27px;
+    }
+
+    .admin-login-page .al-intro p {
+        font-size: 15px;
+    }
+
+    .admin-login-page .al-form-card {
+        padding: 28px 25px;
+        border-radius: 14px;
+    }
+
+    .admin-login-page .al-session-row {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .admin-login-page .al-information {
+        padding: 13px;
+    }
+}
+
+/* =========================================
+   HP
+========================================= */
+
+@media (max-width: 480px) {
+    .admin-login-page .al-header {
+        min-height: 70px;
+        padding: 8px 10px;
+        gap: 5px;
+    }
+
+    .admin-login-page .al-header-left {
+        gap: 7px;
+    }
+
+    .admin-login-page .al-back-button {
+        width: 30px;
+        height: 30px;
+    }
+
+    .admin-login-page .al-brand {
+        gap: 6px;
+    }
+
+    .admin-login-page .al-brand-logo {
+        width: 39px;
+        height: 39px;
+    }
+
+    .admin-login-page .al-brand-text {
+        gap: 2px;
+    }
+
+    .admin-login-page .al-brand-text strong {
+        font-size: 16px;
+    }
+
+    .admin-login-page .al-brand-text small {
+        font-size: 12px;
+    }
+
+    .admin-login-page .al-header-right {
+        gap: 5px;
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+
+    .admin-login-page .al-user-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .admin-login-page .al-main {
+        width: calc(100% - 24px);
+        padding: 25px 0;
+    }
+
+    .admin-login-page .al-security-mark {
+        width: 50px;
+        height: 50px;
+    }
+
+    .admin-login-page .al-intro h1 {
+        font-size: 24px;
+    }
+
+    .admin-login-page .al-intro p {
+        font-size: 14px;
+    }
+
+    .admin-login-page .al-form-card {
+        padding: 23px 16px;
+        border-radius: 13px;
+    }
+
+    .admin-login-page .al-field {
+        margin-bottom: 18px;
+    }
+
+    .admin-login-page .al-field label {
+        font-size: 15px;
+    }
+
+    .admin-login-page .al-input-wrapper,
+    .admin-login-page .al-input-wrapper input {
+        min-height: 48px;
+    }
+
+    .admin-login-page .al-input-wrapper input {
+        font-size: 15px;
+    }
+
+    .admin-login-page .al-session-row {
+        font-size: 13px;
+    }
+
+    .admin-login-page .al-submit-button {
+        min-height: 48px;
+        font-size: 15px;
+    }
+
+    .admin-login-page .al-information p,
+    .admin-login-page .al-support p,
+    .admin-login-page .al-support a {
+        font-size: 13px;
+    }
+
+    .admin-login-page .al-footer {
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   HP KECIL
+========================================= */
+
+@media (max-width: 359px) {
+    .admin-login-page .al-main {
+        width: calc(100% - 20px);
+    }
+
+    .admin-login-page .al-header-right > span:first-child {
+        display: none;
+    }
+
+    .admin-login-page .al-brand-text strong {
+        font-size: 14px;
+    }
+
+    .admin-login-page .al-brand-text small {
+        font-size: 11px;
+    }
+
+    .admin-login-page .al-form-card {
+        padding-inline: 13px;
+    }
+}
+
+/* =========================================
+   PREFERENSI GERAK
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-login-page *,
+    .admin-login-page *::before,
+    .admin-login-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

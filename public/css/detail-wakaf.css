@@ -1,0 +1,885 @@
+
+/* =========================================
+   DASAR DAN VARIABEL
+========================================= */
+
+:root {
+    --primary: #075443;
+    --primary-dark: #043d30;
+    --primary-hover: #0a6b55;
+
+    --light-green: #e8f7f1;
+    --mint: #86f3c7;
+
+    --text: #183e34;
+    --muted: #708078;
+
+    --border: #e5ebe7;
+    --background: #f7f7fc;
+    --white: #ffffff;
+
+    --radius: 18px;
+    --shadow: 0 4px 18px rgb(20 65 47 / 5%);
+}
+
+/* =========================================
+   RESET DAN BODY
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", serif;
+    color: var(--text);
+    background:
+        radial-gradient(
+            circle at top right,
+            #dff8ee 0,
+            transparent 380px
+        ),
+        var(--background);
+    min-height: 100vh;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar-sipera {
+    width: 100%;
+    min-height: 100px;
+    padding: 15px clamp(30px, 6vw, 135px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 15px rgb(20 65 47 / 4%);
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+.brand-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    overflow: hidden;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-text strong {
+    display: block;
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    display: block;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.navbar-label {
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: right;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.main-container {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 35px clamp(30px, 6vw, 135px) 60px;
+}
+
+/* =========================================
+   TOMBOL KEMBALI
+========================================= */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 22px;
+    padding: 9px 16px;
+
+    color: var(--primary);
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+.back-button:hover {
+    color: var(--white);
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   HERO CARD
+========================================= */
+
+.hero-card {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    min-height: auto;
+    padding: 0;
+
+    overflow: hidden;
+    background: transparent;
+
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.hero-image {
+    position: relative;
+
+    width: 100%;
+    height: 310px;
+
+    overflow: hidden;
+
+    background: var(--primary-dark);
+    border-radius: var(--radius);
+}
+
+.hero-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgb(0 35 25 / 85%) 0%,
+        rgb(0 35 25 / 40%) 50%,
+        transparent 100%
+    );
+}
+
+.hero-content {
+    position: absolute;
+    z-index: 2;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+    padding: 25px 28px;
+
+    color: var(--white);
+}
+
+.hero-content h1 {
+    margin-bottom: 8px;
+
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    margin-bottom: 5px;
+
+    font-size: 16px;
+    color: rgb(255 255 255 / 90%);
+}
+
+/* STATUS */
+
+.status-badge,
+.status-label {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 13px;
+    margin-bottom: 12px;
+
+    color: var(--primary-dark);
+    background: var(--mint);
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero-location {
+    color: rgb(255 255 255 / 90%);
+    font-size: 15px;
+}
+
+/* =========================================
+   STATISTIK DAN RINGKASAN
+========================================= */
+
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+
+    margin: 22px 0 26px;
+}
+
+.stat-card,
+.stat-item {
+    min-width: 0;
+    padding: 18px 20px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: var(--shadow);
+}
+
+.stat-card h3 {
+    margin-bottom: 7px;
+
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-card p {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.stat-label {
+    margin-bottom: 6px;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-value {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.stat-value small {
+    font-size: 13px;
+}
+
+/* =========================================
+   CONTENT CARD
+========================================= */
+
+.content-card {
+    margin-top: 22px;
+    padding: 24px 26px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.content-card h2 {
+    margin-bottom: 18px;
+    padding-bottom: 13px;
+
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 700;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.content-card h3 {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+/* =========================================
+   GRID INFORMASI OBJEK
+========================================= */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.info-item {
+    min-width: 0;
+    padding: 14px 16px;
+
+    background: #f8fbf9;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.info-item span {
+    display: block;
+    margin-bottom: 5px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.info-item strong {
+    display: block;
+
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PERUNTUKAN
+========================================= */
+
+.purpose-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-top: 13px;
+}
+
+.purpose-list span {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 7px 13px;
+
+    color: var(--primary);
+    background: var(--light-green);
+
+    border: 1px solid #d5eee3;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================
+   LEGALITAS
+========================================= */
+
+.legal-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 11px;
+
+    color: var(--primary);
+    background: var(--light-green);
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =========================================
+   GOOGLE MAPS
+========================================= */
+
+.map-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    margin-top: 17px;
+    padding: 11px 18px;
+
+    color: var(--white);
+    background: var(--primary);
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: all 0.25s ease;
+}
+
+.map-button:hover {
+    color: var(--white);
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   GALERI FOTO
+========================================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.gallery-grid img {
+    display: block;
+
+    width: 100%;
+    height: 190px;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+    border: 1px solid var(--border);
+
+    transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.025);
+}
+
+/* =========================================
+   DETAIL ACTIONS
+========================================= */
+
+.detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 13px;
+
+    margin-bottom: 22px;
+}
+
+.edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 17px;
+
+    border-radius: 9px;
+    background: var(--primary);
+    color: var(--white);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.edit-button:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    margin-top: 30px;
+    padding: 22px 30px;
+
+    color: var(--muted);
+    background: var(--white);
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+    .navbar-sipera {
+        min-height: 90px;
+        padding: 15px 35px;
+    }
+
+    .brand-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .brand-text strong {
+        font-size: 23px;
+    }
+
+    .brand-subtitle {
+        font-size: 15px;
+    }
+
+    .navbar-label {
+        font-size: 14px;
+    }
+
+    .main-container {
+        padding: 30px 35px 50px;
+    }
+
+    .hero-image {
+        height: 290px;
+    }
+
+    .gallery-grid img {
+        height: 175px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE TABLET KECIL
+========================================= */
+
+@media (max-width: 900px) {
+    .main-container {
+        padding: 28px 25px 45px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .content-card {
+        padding: 22px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-grid img {
+        height: 170px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+    body {
+        font-size: 16px;
+    }
+
+    .navbar-sipera {
+        min-height: 75px;
+        padding: 14px 20px;
+        gap: 12px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brand-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand-text strong {
+        font-size: 20px;
+    }
+
+    .brand-subtitle {
+        font-size: 12px;
+    }
+
+    .navbar-label {
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+
+    .main-container {
+        padding: 23px 18px 40px;
+    }
+
+    .back-button {
+        margin-bottom: 17px;
+        padding: 8px 13px;
+        font-size: 14px;
+    }
+
+    .hero-image {
+        height: 260px;
+    }
+
+    .hero-content {
+        padding: 19px;
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-location {
+        font-size: 13px;
+    }
+
+    .status-badge,
+    .status-label {
+        padding: 5px 11px;
+        font-size: 12px;
+    }
+
+    .stat-row {
+        grid-template-columns: 1fr;
+        gap: 11px;
+        margin: 17px 0 20px;
+    }
+
+    .stat-card,
+    .stat-item {
+        padding: 16px 18px;
+    }
+
+    .stat-card h3,
+    .stat-label {
+        font-size: 13px;
+    }
+
+    .stat-card p,
+    .stat-value {
+        font-size: 19px;
+    }
+
+    .content-card {
+        padding: 19px;
+        margin-top: 17px;
+    }
+
+    .content-card h2 {
+        margin-bottom: 15px;
+        padding-bottom: 11px;
+        font-size: 20px;
+    }
+
+    .content-card h3 {
+        font-size: 17px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .info-item {
+        padding: 13px 15px;
+    }
+
+    .info-item span {
+        font-size: 12px;
+    }
+
+    .info-item strong {
+        font-size: 15px;
+    }
+
+    .purpose-list span {
+        padding: 6px 11px;
+        font-size: 13px;
+    }
+
+    .legal-status {
+        font-size: 12px;
+    }
+
+    .map-button {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .gallery-grid img {
+        height: 145px;
+    }
+
+    .detail-actions {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .edit-button {
+        padding: 9px 14px;
+        font-size: 14px;
+    }
+
+    footer {
+        margin-top: 22px;
+        padding: 18px 15px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE KECIL
+========================================= */
+
+@media (max-width: 450px) {
+    .navbar-sipera {
+        padding: 13px 15px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .brand-text strong {
+        font-size: 18px;
+    }
+
+    .brand-subtitle {
+        font-size: 10px;
+    }
+
+    .navbar-label {
+        font-size: 9px;
+    }
+
+    .main-container {
+        padding: 20px 13px 35px;
+    }
+
+    .hero-image {
+        height: 235px;
+    }
+
+    .hero-content {
+        padding: 16px;
+    }
+
+    .hero-content h1 {
+        font-size: 23px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .content-card {
+        padding: 17px 15px;
+    }
+
+    .content-card h2 {
+        font-size: 18px;
+    }
+
+    .info-item {
+        padding: 12px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid img {
+        height: 190px;
+    }
+
+    .detail-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .detail-actions a {
+        text-align: center;
+    }
+
+    .map-button {
+        width: 100%;
+    }
+}

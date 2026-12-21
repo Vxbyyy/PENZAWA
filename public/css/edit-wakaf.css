@@ -1,0 +1,465 @@
+
+/* =========================================
+   HALAMAN EDIT OBJEK WAKAF
+   PENZAWA
+   Mengikuti tampilan tambah-wakaf.css
+========================================= */
+
+/*
+   HEADING HALAMAN
+   Menyamakan ukuran dan posisi heading
+   halaman Edit dengan halaman Tambah.
+*/
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.page-header h1 {
+    font-size: clamp(30px, 3vw, 36px) !important;
+    line-height: 1.2 !important;
+    margin: 0 0 10px;
+}
+
+.page-header p {
+    font-size: 17px !important;
+    line-height: 1.5 !important;
+    margin: 0;
+}
+.page-header .back-link {
+    font-size: 16px !important;
+}
+
+.page-header .page-badge,
+.page-badge {
+    font-size: 15px !important;
+}
+.page-badge {
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   FOTO UTAMA SAAT INI
+========================================= */
+
+.current-photo {
+    margin: 12px 0 20px;
+}
+
+.current-photo img {
+    display: block;
+    width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* =========================================
+   GALERI FOTO SAAT INI
+========================================= */
+
+.current-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 12px 0 20px;
+}
+
+.current-gallery img {
+    display: block;
+    width: 120px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+/* =========================================
+   KONDISI BELUM ADA FOTO
+========================================= */
+
+.no-photo {
+    margin: 12px 0 20px;
+    padding: 14px 16px;
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    background: #fafcfb;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .page-header h1 {
+        font-size: 36px;
+    }
+
+    .page-header p {
+        font-size: 19px;
+    }
+
+    .page-badge {
+        font-size: 17px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .back-link {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+    }
+
+    .page-header p {
+        font-size: 15px;
+    }
+
+    .page-badge {
+        font-size: 13px;
+    }
+
+    .current-photo img {
+        width: 100%;
+        max-width: 280px;
+        height: 180px;
+    }
+
+    .current-gallery {
+        gap: 12px;
+    }
+
+    .current-gallery img {
+        width: 105px;
+        height: 90px;
+    }
+
+    .no-photo {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE KECIL
+========================================= */
+
+@media (max-width: 450px) {
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .page-header p {
+        font-size: 13px;
+    }
+
+    .current-photo img {
+        max-width: 100%;
+        height: 170px;
+    }
+
+    .current-gallery {
+        gap: 10px;
+    }
+
+    .current-gallery img {
+        width: 90px;
+        height: 80px;
+    }
+
+    .no-photo {
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+}
+/* =========================================
+   PENYESUAIAN HEADING HALAMAN EDIT
+   Mengikuti halaman Tambah Objek Wakaf
+========================================= */
+
+.page-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    gap: 25px !important;
+    margin-bottom: 30px !important;
+}
+
+.page-header h1 {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: clamp(38px, 4vw, 52px) !important;
+    font-weight: bold !important;
+    line-height: 1.2 !important;
+    margin: 0 0 10px !important;
+}
+
+.page-header p {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 23px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+}
+
+.page-header .back-link {
+    font-size: 21px !important;
+    margin-bottom: 15px !important;
+}
+
+.page-header .page-badge,
+.page-badge {
+    font-size: 20px !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .page-header h1 {
+        font-size: 36px !important;
+    }
+
+    .page-header p {
+        font-size: 19px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .page-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 14px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .page-header h1 {
+        font-size: 27px !important;
+    }
+
+    .page-header p {
+        font-size: 15px !important;
+    }
+
+    .page-header .back-link {
+        font-size: 15px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .page-badge {
+        font-size: 13px !important;
+    }
+}
+
+@media (max-width: 450px) {
+    .page-header h1 {
+        font-size: 24px !important;
+    }
+
+    .page-header p {
+        font-size: 13px !important;
+    }
+}
+
+
+/* =========================================
+   HEADER NAVBAR HALAMAN EDIT
+   Disamakan dengan tambah-wakaf.css
+========================================= */
+
+.navbar-sipera {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+
+    width: 100% !important;
+    min-height: 135px !important;
+    padding: 15px clamp(30px, 6vw, 135px) !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+
+    background: rgb(250 250 255 / 96%) !important;
+    border-bottom: 1px solid var(--border) !important;
+    backdrop-filter: blur(12px);
+}
+
+.navbar-sipera .brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    color: var(--primary) !important;
+    flex-shrink: 0 !important;
+}
+
+.navbar-sipera .brand-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 65px !important;
+    height: 65px !important;
+    flex-shrink: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+}
+
+.navbar-sipera .brand-logo {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+.navbar-sipera .brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.navbar-sipera .brand-text strong {
+    display: block !important;
+    color: var(--primary) !important;
+    font-size: 29px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.2 !important;
+}
+
+.navbar-sipera .brand-subtitle {
+    display: block !important;
+    color: var(--muted) !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+}
+
+.navbar-sipera .navbar-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    color: var(--muted) !important;
+    font-size: 16px !important;
+}
+
+.navbar-sipera .user-icon {
+    width: 55px !important;
+    height: 55px !important;
+    flex-shrink: 0 !important;
+
+    display: grid !important;
+    place-items: center !important;
+
+    border-radius: 50% !important;
+    background: var(--primary) !important;
+    color: var(--white) !important;
+    font-weight: 700 !important;
+}
+
+/* TABLET */
+@media (max-width: 1100px) {
+    .navbar-sipera {
+        min-height: 100px !important;
+        padding: 15px 30px !important;
+    }
+
+    .navbar-sipera .brand-icon {
+        width: 52px !important;
+        height: 52px !important;
+    }
+
+    .navbar-sipera .brand-text strong {
+        font-size: 28px !important;
+    }
+
+    .navbar-sipera .brand-subtitle {
+        font-size: 17px !important;
+    }
+
+    .navbar-sipera .navbar-right {
+        font-size: 18px !important;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+    .navbar-sipera {
+        min-height: 75px !important;
+        padding: 10px 18px !important;
+        gap: 10px !important;
+    }
+
+    .navbar-sipera .brand {
+        gap: 9px !important;
+    }
+
+    .navbar-sipera .brand-icon {
+        width: 42px !important;
+        height: 42px !important;
+    }
+
+    .navbar-sipera .brand-text strong {
+        font-size: 20px !important;
+    }
+
+    .navbar-sipera .brand-subtitle {
+        font-size: 12px !important;
+    }
+
+    .navbar-sipera .navbar-right {
+        gap: 8px !important;
+        font-size: 13px !important;
+    }
+
+    .navbar-sipera .user-icon {
+        width: 38px !important;
+        height: 38px !important;
+    }
+}
+
+/* MOBILE KECIL */
+@media (max-width: 450px) {
+    .navbar-sipera {
+        padding: 10px 13px !important;
+    }
+
+    .navbar-sipera .brand-icon {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .navbar-sipera .brand-text strong {
+        font-size: 18px !important;
+    }
+
+    .navbar-sipera .brand-subtitle {
+        font-size: 10px !important;
+    }
+}
