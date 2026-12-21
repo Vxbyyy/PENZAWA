@@ -15,3 +15,5 @@ yarn-debug.log*
 .vscode/
 .DS_Store
 Thumbs.db
+# Foto profil pengelola tidak dipublikasikan
+frontend/public/uploads/profil/
