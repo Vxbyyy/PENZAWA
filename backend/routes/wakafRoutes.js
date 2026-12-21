@@ -1,8 +1,10 @@
+
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
 
 const { db } = require('../config/firebase');
+const cloudinary = require('../config/cloudinary');
 const adminController = require('../controllers/adminController');
 
 const {
@@ -14,6 +16,7 @@ const {
 
 const uploadWakaf = require('../middleware/uploadWakaf');
 const uploadProfil = require('../middleware/uploadProfil');
+
 const router = express.Router();
 
 // =========================================
@@ -59,7 +62,7 @@ function requireRealUser(req, res, next) {
 }
 
 // =========================================
-// MIDDLEWARE UPLOAD FOTO
+// MIDDLEWARE UPLOAD FOTO WAKAF
 // =========================================
 
 const uploadFields = uploadWakaf.fields([
@@ -87,23 +90,83 @@ function handleUpload(req, res, next) {
 }
 
 // =========================================
-// MENGHAPUS FILE JIKA PENYIMPANAN GAGAL
+// UPLOAD FOTO KE CLOUDINARY
 // =========================================
 
-async function hapusFileUpload(files) {
-    const daftarFile = Object.values(files || {}).flat();
+function uploadFotoCloudinary(file) {
+    return new Promise((resolve, reject) => {
+        if (!file || !file.buffer) {
+            return reject(
+                new Error('File foto tidak valid.')
+            );
+        }
 
-    await Promise.all(
-        daftarFile.map(file =>
-            fs.promises.unlink(file.path).catch(() => {})
-        )
-    );
+        const stream = cloudinary.uploader.upload_stream(
+            {
+                folder: 'penzawa/wakaf',
+                resource_type: 'image'
+            },
+            (error, result) => {
+                if (error) {
+                    return reject(error);
+                }
+
+                if (!result?.secure_url || !result?.public_id) {
+                    return reject(
+                        new Error('Cloudinary tidak mengembalikan informasi foto.')
+                    );
+                }
+
+                resolve({
+                    url: result.secure_url,
+                    public_id: result.public_id
+                });
+            }
+        );
+
+        stream.end(file.buffer);
+    });
 }
 
+// =========================================
+// MENGHAPUS FOTO DARI CLOUDINARY
+// =========================================
 
-/* =========================================
-   PENGELOLAAN FOTO PROFIL
-========================================= */
+async function hapusAsetCloudinary(publicIds) {
+    const daftarId = [
+        ...new Set(
+            (publicIds || []).filter(
+                id => typeof id === 'string' && id.trim()
+            )
+        )
+    ];
+
+    if (daftarId.length === 0) {
+        return;
+    }
+
+    const hasil = await Promise.allSettled(
+        daftarId.map(publicId =>
+            cloudinary.uploader.destroy(publicId, {
+                resource_type: 'image',
+                invalidate: true
+            })
+        )
+    );
+
+    hasil.forEach((item, index) => {
+        if (item.status === 'rejected') {
+            console.error(
+                `Gagal menghapus foto Cloudinary (${daftarId[index]}):`,
+                item.reason
+            );
+        }
+    });
+}
+
+// =========================================
+// PENGELOLAAN FOTO PROFIL
+// =========================================
 
 async function hapusFotoProfil(file) {
     if (!file) return;
@@ -159,7 +222,6 @@ function handleUploadProfil(req, res, next) {
         });
     });
 }
-
 
 // =========================================
 // HALAMAN EDIT OBJEK WAKAF
@@ -268,13 +330,12 @@ router.post(
     handleUpload,
     async (req, res) => {
         const files = req.files || {};
+        const asetBaru = [];
 
         try {
             const id = req.params.id;
 
             if (!id || id.includes('/')) {
-                await hapusFileUpload(files);
-
                 return res.status(400).json({
                     success: false,
                     message: 'ID objek wakaf tidak valid.'
@@ -285,8 +346,6 @@ router.post(
             const doc = await docRef.get();
 
             if (!doc.exists) {
-                await hapusFileUpload(files);
-
                 return res.status(404).json({
                     success: false,
                     message: 'Data objek wakaf tidak ditemukan.'
@@ -367,8 +426,6 @@ router.post(
                 ) ||
                 peruntukan.length === 0
             ) {
-                await hapusFileUpload(files);
-
                 return res.status(400).json({
                     success: false,
                     message: 'Lengkapi nama objek, jenis objek, alamat lengkap, luas tanah, jenis akta, dan minimal satu peruntukan wakaf.'
@@ -378,8 +435,6 @@ router.post(
             // VALIDASI JENIS AKTA
 
             if (!['Sudah AIW', 'Belum Ada'].includes(jenisAkta)) {
-                await hapusFileUpload(files);
-
                 return res.status(400).json({
                     success: false,
                     message: 'Jenis akta wakaf tidak valid.'
@@ -391,8 +446,6 @@ router.post(
             const luas = Number(luasTanah);
 
             if (!Number.isFinite(luas) || luas <= 0) {
-                await hapusFileUpload(files);
-
                 return res.status(400).json({
                     success: false,
                     message: 'Luas tanah harus berupa angka lebih dari 0.'
@@ -419,22 +472,44 @@ router.post(
 
             // FOTO UTAMA
 
-            const fotoUtama = files.fotoUtama?.[0]
-                ? `/uploads/wakaf/${files.fotoUtama[0].filename}`
-                : dataLama.foto_utama || null;
+            let fotoUtama = dataLama.foto_utama || null;
+            let fotoUtamaPublicId =
+                dataLama.foto_utama_public_id || null;
 
-            // GALERI FOTO
+            const fileFotoUtama = files.fotoUtama?.[0];
+
+            if (fileFotoUtama) {
+                const hasilUpload = await uploadFotoCloudinary(
+                    fileFotoUtama
+                );
+
+                asetBaru.push(hasilUpload);
+
+                fotoUtama = hasilUpload.url;
+                fotoUtamaPublicId = hasilUpload.public_id;
+            }
+
+            // FOTO GALERI
 
             const galeriLama = parseList(dataLama.galeri_foto);
 
-            const galeriBaru = (files['galeri[]'] || []).map(file =>
-                `/uploads/wakaf/${file.filename}`
+            const galeriPublicIdsLama = parseList(
+                dataLama.galeri_foto_public_ids
             );
 
-            const galeriFoto = [
-                ...galeriLama,
-                ...galeriBaru
-            ];
+            const galeriFoto = [...galeriLama];
+            const galeriPublicIds = [...galeriPublicIdsLama];
+
+            const fileGaleri = files['galeri[]'] || [];
+
+            for (const file of fileGaleri) {
+                const hasilUpload = await uploadFotoCloudinary(file);
+
+                asetBaru.push(hasilUpload);
+
+                galeriFoto.push(hasilUpload.url);
+                galeriPublicIds.push(hasilUpload.public_id);
+            }
 
             // UPDATE FIRESTORE
 
@@ -459,9 +534,22 @@ router.post(
                 nama_wakif: namaWakif?.trim() || null,
                 nama_nazhir: namaNazhir?.trim() || null,
                 foto_utama: fotoUtama,
+                foto_utama_public_id: fotoUtamaPublicId,
                 galeri_foto: galeriFoto,
+                galeri_foto_public_ids: galeriPublicIds,
                 updated_at: new Date()
             });
+
+            // HAPUS FOTO UTAMA LAMA SETELAH UPDATE BERHASIL
+
+            if (
+                fileFotoUtama &&
+                dataLama.foto_utama_public_id
+            ) {
+                await hapusAsetCloudinary([
+                    dataLama.foto_utama_public_id
+                ]);
+            }
 
             return res.json({
                 success: true,
@@ -472,7 +560,11 @@ router.post(
         } catch (error) {
             console.error('Gagal memperbarui objek wakaf:', error);
 
-            await hapusFileUpload(files);
+            // HAPUS FOTO BARU JIKA UPDATE GAGAL
+
+            await hapusAsetCloudinary(
+                asetBaru.map(aset => aset.public_id)
+            );
 
             return res.status(500).json({
                 success: false,
@@ -507,6 +599,7 @@ router.post(
     handleUpload,
     async (req, res) => {
         const files = req.files || {};
+        const asetBaru = [];
 
         try {
             const {
@@ -581,8 +674,6 @@ router.post(
                 ) ||
                 peruntukan.length === 0
             ) {
-                await hapusFileUpload(files);
-
                 return res.status(400).json({
                     success: false,
                     message: 'Pastikan nama objek, jenis objek, alamat lengkap, luas tanah, jenis akta, dan minimal satu peruntukan sudah diisi.'
@@ -592,8 +683,6 @@ router.post(
             // VALIDASI JENIS AKTA
 
             if (!['Sudah AIW', 'Belum Ada'].includes(jenisAkta)) {
-                await hapusFileUpload(files);
-
                 return res.status(400).json({
                     success: false,
                     message: 'Silakan pilih jenis akta wakaf yang valid.'
@@ -605,8 +694,6 @@ router.post(
             const luas = Number(luasTanah);
 
             if (!Number.isFinite(luas) || luas <= 0) {
-                await hapusFileUpload(files);
-
                 return res.status(400).json({
                     success: false,
                     message: 'Luas tanah harus berupa angka lebih dari 0.'
@@ -631,19 +718,41 @@ router.post(
                 statusSertifikatDB = 'Belum Ada';
             }
 
-            // FOTO UTAMA
+            // UPLOAD FOTO UTAMA
 
-            const fotoUtama = files.fotoUtama?.[0]
-                ? `/uploads/wakaf/${files.fotoUtama[0].filename}`
-                : null;
+            let fotoUtama = null;
+            let fotoUtamaPublicId = null;
 
-            // FOTO GALERI
+            const fileFotoUtama = files.fotoUtama?.[0];
 
-            const galeriFoto = (files['galeri[]'] || []).map(file =>
-                `/uploads/wakaf/${file.filename}`
-            );
+            if (fileFotoUtama) {
+                const hasilUpload = await uploadFotoCloudinary(
+                    fileFotoUtama
+                );
 
-            // SIMPAN KE FIRESTORE
+                asetBaru.push(hasilUpload);
+
+                fotoUtama = hasilUpload.url;
+                fotoUtamaPublicId = hasilUpload.public_id;
+            }
+
+            // UPLOAD FOTO GALERI
+
+            const galeriFoto = [];
+            const galeriPublicIds = [];
+
+            const fileGaleri = files['galeri[]'] || [];
+
+            for (const file of fileGaleri) {
+                const hasilUpload = await uploadFotoCloudinary(file);
+
+                asetBaru.push(hasilUpload);
+
+                galeriFoto.push(hasilUpload.url);
+                galeriPublicIds.push(hasilUpload.public_id);
+            }
+
+            // DATA OBJEK WAKAF
 
             const dataBaru = {
                 pengelola_id: req.user.id,
@@ -662,16 +771,20 @@ router.post(
                 nomor_aiw: nomorAkta?.trim() || null,
                 tanggal_aiw: tanggalAkta || null,
                 status_aiw: statusAIW,
-                nomor_sertifikat: nomorSertifikat?.trim() || null,
                 status_sertifikat: statusSertifikatDB,
+                nomor_sertifikat: nomorSertifikat?.trim() || null,
                 nama_wakif: namaWakif?.trim() || null,
                 nama_nazhir: namaNazhir?.trim() || null,
                 nama_ppaiw: null,
                 foto_utama: fotoUtama,
+                foto_utama_public_id: fotoUtamaPublicId,
                 galeri_foto: galeriFoto,
+                galeri_foto_public_ids: galeriPublicIds,
                 created_at: new Date(),
                 updated_at: new Date()
             };
+
+            // SIMPAN KE FIRESTORE
 
             const docRef = await db
                 .collection('objek_wakaf')
@@ -687,7 +800,11 @@ router.post(
         } catch (error) {
             console.error('Gagal menyimpan objek wakaf:', error);
 
-            await hapusFileUpload(files);
+            // HAPUS FOTO BARU JIKA PENYIMPANAN GAGAL
+
+            await hapusAsetCloudinary(
+                asetBaru.map(aset => aset.public_id)
+            );
 
             return res.status(500).json({
                 success: false,
@@ -726,7 +843,20 @@ router.post(
                 );
             }
 
+            const data = doc.data();
+
+            const daftarPublicId = [
+                data.foto_utama_public_id,
+                ...parseList(data.galeri_foto_public_ids)
+            ].filter(Boolean);
+
+            // HAPUS DATA FIRESTORE TERLEBIH DAHULU
+
             await docRef.delete();
+
+            // HAPUS FOTO CLOUDINARY
+
+            await hapusAsetCloudinary(daftarPublicId);
 
             return res.redirect('/admin');
 
@@ -813,10 +943,9 @@ router.post(
     adminController.hapusPetugas
 );
 
-
-/* =========================================
-   HALAMAN PROFIL PENGELOLA
-========================================= */
+// =========================================
+// HALAMAN PROFIL PENGELOLA
+// =========================================
 
 router.get(
     '/admin/profil',
@@ -834,9 +963,9 @@ router.get(
     }
 );
 
-/* =========================================
-   PROSES UPDATE PROFIL PENGELOLA
-========================================= */
+// =========================================
+// PROSES UPDATE PROFIL PENGELOLA
+// =========================================
 
 router.post(
     '/admin/profil',
@@ -947,6 +1076,7 @@ router.post(
         }
     }
 );
+
 // =========================================
 // EXPORT ROUTER
 // =========================================

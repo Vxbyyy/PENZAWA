@@ -1,8 +1,17 @@
+# Dependencies
 node_modules/
+
+# Environment dan data rahasia
 .env
+.env.*
+!.env.example
+
+# Logs
 *.log
 
 # Firebase credentials
 config/firebase-service-account.json
-config/firebase-service-account.json.json
 config/*service-account*.json
+
+# Foto profil pengelola tidak dipublikasikan
+../frontend/public/uploads/profil/
