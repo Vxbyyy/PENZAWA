@@ -334,7 +334,8 @@ function handleUpload(req, res, next) {
 // UPLOAD FOTO KE CLOUDINARY
 // =========================================
 
-function uploadFotoCloudinary(file) {
+
+function uploadFotoCloudinary(file, folder = 'penzawa/wakaf') {
     return new Promise((resolve, reject) => {
         if (!file || !file.buffer) {
             return reject(
@@ -344,7 +345,7 @@ function uploadFotoCloudinary(file) {
 
         const stream = cloudinary.uploader.upload_stream(
             {
-                folder: 'penzawa/wakaf',
+                folder,
                 resource_type: 'image'
             },
             (error, result) => {
@@ -409,41 +410,22 @@ async function hapusAsetCloudinary(publicIds) {
 // PENGELOLAAN FOTO PROFIL
 // =========================================
 
-async function hapusFotoProfil(file) {
-    if (!file) return;
 
-    await fs.promises.unlink(file.path).catch(() => {});
+async function hapusFotoProfil(file) {
+    if (!file?.public_id) return;
+
+    await hapusAsetCloudinary([file.public_id]);
 }
 
-async function hapusFotoProfilLama(fotoUrl) {
+async function hapusFotoProfilLama(fotoPublicId) {
     if (
-        typeof fotoUrl !== 'string' ||
-        !fotoUrl.startsWith('/uploads/profil/')
+        typeof fotoPublicId !== 'string' ||
+        !fotoPublicId.startsWith('penzawa/profil/')
     ) {
         return;
     }
 
-    const namaFile = path.basename(fotoUrl);
-
-    if (
-        !namaFile ||
-        namaFile !== fotoUrl.slice('/uploads/profil/'.length)
-    ) {
-        return;
-    }
-
-    const lokasiFile = path.join(
-        __dirname,
-        '..',
-        '..',
-        'frontend',
-        'public',
-        'uploads',
-        'profil',
-        namaFile
-    );
-
-    await fs.promises.unlink(lokasiFile).catch(() => {});
+    await hapusAsetCloudinary([fotoPublicId]);
 }
 
 function handleUploadProfil(req, res, next) {
@@ -463,6 +445,7 @@ function handleUploadProfil(req, res, next) {
         });
     });
 }
+
 
 // =========================================
 // HALAMAN EDIT OBJEK WAKAF
@@ -1214,6 +1197,8 @@ router.post(
     requireRealUser,
     handleUploadProfil,
     async (req, res) => {
+        let fotoProfilUpload = null;
+
         try {
             const nama = typeof req.body.nama === 'string'
                 ? req.body.nama.trim()
@@ -1247,9 +1232,21 @@ router.post(
 
             const dataLama = userDoc.data();
 
-            const fotoProfilBaru = req.file
-                ? `/uploads/profil/${req.file.filename}`
-                : dataLama.foto_profil || null;
+            // Upload foto profil baru ke Cloudinary.
+            if (req.file) {
+                fotoProfilUpload = await uploadFotoCloudinary(
+                    req.file,
+                    'penzawa/profil'
+                );
+            }
+
+            const fotoProfilBaru = fotoProfilUpload?.url
+                || dataLama.foto_profil
+                || null;
+
+            const fotoProfilPublicIdBaru = fotoProfilUpload?.public_id
+                || dataLama.foto_profil_public_id
+                || null;
 
             await db.runTransaction(async transaction => {
                 const hasilUsername = await transaction.get(
@@ -1275,16 +1272,20 @@ router.post(
                     nama,
                     username,
                     foto_profil: fotoProfilBaru,
+                    foto_profil_public_id: fotoProfilPublicIdBaru,
                     updated_at: new Date()
                 });
             });
 
+            // Hapus foto lama setelah data baru berhasil disimpan.
             if (
-                req.file &&
-                dataLama.foto_profil &&
-                dataLama.foto_profil !== fotoProfilBaru
+                fotoProfilUpload &&
+                dataLama.foto_profil_public_id &&
+                dataLama.foto_profil_public_id !== fotoProfilUpload.public_id
             ) {
-                await hapusFotoProfilLama(dataLama.foto_profil);
+                await hapusFotoProfilLama(
+                    dataLama.foto_profil_public_id
+                );
             }
 
             return res.redirect('/admin/profil?updated=1');
@@ -1295,7 +1296,8 @@ router.post(
                 error
             );
 
-            await hapusFotoProfil(req.file);
+            // Hapus foto baru jika proses penyimpanan gagal.
+            await hapusFotoProfil(fotoProfilUpload);
 
             const pesanError = error.code === 'USERNAME_TAKEN'
                 ? error.message
