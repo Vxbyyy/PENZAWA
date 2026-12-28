@@ -1,15 +1,9 @@
-
 const searchForm = document.getElementById('search-form');
 const searchInput = document.getElementById('search-input');
-
-const filterKelurahan = document.getElementById('filter-kelurahan');
-const filterKecamatan = document.getElementById('filter-kecamatan');
-const filterPeruntukan = document.getElementById('filter-peruntukan');
 
 const objectCards = document.querySelectorAll('[data-object]');
 const resultCount = document.getElementById('result-count');
 const emptyState = document.getElementById('empty-state');
-const resetButton = document.getElementById('reset-filter');
 
 function normalizeText(value) {
     return (value || '')
@@ -18,35 +12,20 @@ function normalizeText(value) {
 }
 
 function filterObjects() {
-    const keyword = normalizeText(searchInput.value);
-    const kelurahan = normalizeText(filterKelurahan.value);
-    const kecamatan = normalizeText(filterKecamatan.value);
-    const peruntukan = normalizeText(filterPeruntukan.value);
-
+    const keyword = normalizeText(searchInput?.value);
     let visibleCount = 0;
 
     objectCards.forEach(card => {
         const nama = normalizeText(card.dataset.search);
-        const cardKelurahan = normalizeText(card.dataset.kelurahan);
-        const cardKecamatan = normalizeText(card.dataset.kecamatan);
-        const cardPeruntukan = normalizeText(card.dataset.type);
-
-        const matchesKeyword = nama.includes(keyword);
-
-        const matchesKelurahan =
-            !kelurahan || cardKelurahan === kelurahan;
-
-        const matchesKecamatan =
-            !kecamatan || cardKecamatan === kecamatan;
-
-        const matchesPeruntukan =
-            !peruntukan || cardPeruntukan === peruntukan;
+        const kelurahan = normalizeText(card.dataset.kelurahan);
+        const kecamatan = normalizeText(card.dataset.kecamatan);
+        const peruntukan = normalizeText(card.dataset.type);
 
         const isVisible =
-            matchesKeyword &&
-            matchesKelurahan &&
-            matchesKecamatan &&
-            matchesPeruntukan;
+            nama.includes(keyword) ||
+            kelurahan.includes(keyword) ||
+            kecamatan.includes(keyword) ||
+            peruntukan.includes(keyword);
 
         card.hidden = !isVisible;
 
@@ -55,36 +34,29 @@ function filterObjects() {
         }
     });
 
-    resultCount.textContent =
-        `Menampilkan ${visibleCount} dari ${objectCards.length} objek.`;
+    if (resultCount) {
+        resultCount.textContent =
+            `Menampilkan ${visibleCount} dari ${objectCards.length} objek.`;
+    }
 
-    emptyState.hidden = visibleCount > 0;
+    if (emptyState) {
+        emptyState.hidden = visibleCount > 0;
+    }
 }
 
-searchForm.addEventListener('submit', event => {
-    event.preventDefault();
+if (searchForm && searchInput) {
+    searchForm.addEventListener('submit', event => {
+        event.preventDefault();
 
-    filterObjects();
+        filterObjects();
 
-    document.getElementById('data-wakaf').scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
+        document.getElementById('data-wakaf')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
     });
-});
 
-searchInput.addEventListener('input', filterObjects);
-
-filterKelurahan.addEventListener('change', filterObjects);
-filterKecamatan.addEventListener('change', filterObjects);
-filterPeruntukan.addEventListener('change', filterObjects);
-
-resetButton.addEventListener('click', () => {
-    searchInput.value = '';
-    filterKelurahan.value = '';
-    filterKecamatan.value = '';
-    filterPeruntukan.value = '';
-
-    filterObjects();
-});
+    searchInput.addEventListener('input', filterObjects);
+}
 
 filterObjects();
