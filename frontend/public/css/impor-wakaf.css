@@ -1,0 +1,806 @@
+
+/* =========================================
+   DASAR DAN WARNA PENZAWA
+========================================= */
+
+:root {
+    --green: #075443;
+    --dark: #043c30;
+    --mint: #cef8e8;
+    --background: #f7f7fc;
+    --white: #ffffff;
+    --text: #173f35;
+    --muted: #6a7b74;
+    --border: #e7ece9;
+    --radius: 18px;
+    --shadow: 0 4px 18px rgb(20 65 47 / 5%);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 90% 5%, #dff8ee 0, transparent 380px),
+        var(--background);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.page-container {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: clamp(40px, 6vw, 135px);
+}
+
+/* =========================================
+   HEADER DAN LOGO
+========================================= */
+
+.dashboard-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgb(250 250 255 / 96%);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 100px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brand strong,
+.brand small {
+    display: block;
+}
+
+.brand strong {
+    color: var(--green);
+    font-size: 25px;
+    letter-spacing: 0.02em;
+}
+
+.brand small {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 18px;
+}
+
+.desktop-nav a {
+    transition: color 0.2s ease;
+}
+
+.desktop-nav a:hover {
+    color: #11916b;
+}
+
+.header-account form {
+    margin: 0;
+}
+
+.logout-button {
+    min-height: 42px;
+    padding: 9px 15px;
+    border: 1px solid #eadcde;
+    border-radius: 10px;
+    background: #fff5f5;
+    color: #963842;
+    font-size: 15px;
+}
+
+.logout-button:hover {
+    background: #ffe8e8;
+}
+
+/* =========================================
+   JUDUL HALAMAN
+========================================= */
+
+.page-intro {
+    margin-top: 28px;
+    margin-bottom: 24px;
+}
+
+.intro-label,
+.section-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #16825e;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.page-intro h1 {
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-size: clamp(29px, 3vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+}
+
+.page-intro p {
+    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--green);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.back-link:hover {
+    color: #11916b;
+    text-decoration: underline;
+}
+
+/* =========================================
+   KARTU
+========================================= */
+
+.import-card,
+.preview-card,
+.info-card {
+    min-width: 0;
+    margin-bottom: 22px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.card-heading,
+.info-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.card-icon,
+.info-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--mint);
+    color: var(--dark);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.card-heading h2,
+.info-heading h2,
+.preview-heading h2 {
+    margin-bottom: 5px;
+    color: var(--dark);
+    font-size: 25px;
+    line-height: 1.3;
+}
+
+.card-heading p,
+.info-heading p,
+.preview-heading p {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* =========================================
+   FORM UNGGAH EXCEL
+========================================= */
+
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 24px;
+    border: 2px dashed #a9cfc0;
+    border-radius: 13px;
+    background: #f6fbf8;
+}
+
+.upload-area label {
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.upload-area input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px;
+    border: 1px solid #dce8e1;
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.upload-area input:focus {
+    outline: 2px solid #29a87c;
+    outline-offset: 2px;
+}
+
+.upload-area small {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =========================================
+   TOMBOL
+========================================= */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--green);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--dark);
+    transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible,
+.back-link:focus-visible,
+.desktop-nav a:focus-visible {
+    outline: 3px solid #29a87c;
+    outline-offset: 4px;
+}
+
+.confirm-import-form {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+/* =========================================
+   PESAN
+========================================= */
+
+.alert {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 20px;
+    padding: 16px 19px;
+    border: 1px solid;
+    border-radius: 11px;
+    font-size: 16px;
+}
+
+.alert strong {
+    font-size: 17px;
+}
+
+.alert-error {
+    border-color: #f2caca;
+    background: #fff0f0;
+    color: #a12c2c;
+}
+
+.alert-success {
+    border-color: #c8e8d0;
+    background: #edf8f0;
+    color: #246b3b;
+}
+
+/* =========================================
+   PRATINJAU
+========================================= */
+
+.preview-heading {
+    margin-bottom: 22px;
+}
+
+.preview-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f8faf9;
+}
+
+.stat-item span {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.stat-item strong {
+    color: var(--green);
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+.stat-item.valid {
+    background: #f0faf3;
+}
+
+.stat-item.valid strong {
+    color: #21834b;
+}
+
+.stat-item.invalid {
+    background: #fff5f5;
+}
+
+.stat-item.invalid strong {
+    color: #c0392b;
+}
+
+/* =========================================
+   TABEL PRATINJAU
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.preview-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.preview-table th {
+    padding: 15px;
+    background: var(--green);
+    color: white;
+    text-align: left;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.preview-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e9efec;
+    color: #465b52;
+    vertical-align: top;
+}
+
+.preview-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.preview-table tbody tr:hover {
+    background: #f6fbf8;
+}
+
+.object-name {
+    min-width: 180px;
+    color: var(--dark) !important;
+    font-weight: 700;
+}
+
+.status-valid,
+.status-invalid {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-valid {
+    background: #e7f6ec;
+    color: #21834b;
+}
+
+.status-invalid {
+    background: #fdecec;
+    color: #b83232;
+}
+
+.no-error {
+    color: #718078;
+}
+
+.error-list {
+    min-width: 200px;
+    padding-left: 19px;
+}
+
+.error-list li {
+    margin-bottom: 5px;
+    color: #b83232;
+}
+
+/* =========================================
+   HASIL VALIDASI
+========================================= */
+
+.preview-warning,
+.preview-success {
+    margin-top: 20px;
+    padding: 15px 18px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.preview-warning {
+    border-left: 4px solid #d69b36;
+    background: #fff5e5;
+    color: #805b1e;
+}
+
+.preview-success {
+    border-left: 4px solid #32965a;
+    background: #edf8f0;
+    color: #246b3b;
+}
+
+/* =========================================
+   PETUNJUK IMPOR
+========================================= */
+
+.info-heading {
+    margin-bottom: 18px;
+}
+
+.info-icon {
+    width: 43px;
+    height: 43px;
+    font-size: 23px;
+}
+
+.info-card ol {
+    margin: 0;
+    padding-left: 25px;
+}
+
+.info-card li {
+    margin-bottom: 10px;
+    padding-left: 4px;
+    color: #52665d;
+    font-size: 16px;
+}
+
+.warning-text {
+    margin-top: 20px;
+    padding: 15px 18px;
+    border-left: 4px solid #d69b36;
+    border-radius: 8px;
+    background: #fff9ed;
+    color: #765a27;
+    font-size: 15px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.dashboard-footer {
+    margin-top: 30px;
+    padding: 28px 20px;
+    border-top: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    text-align: center;
+    font-size: 15px;
+}
+
+.dashboard-footer strong {
+    color: var(--green);
+}
+
+/* =========================================
+   AKSESIBILITAS
+========================================= */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    z-index: 100;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: white;
+    color: var(--green);
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+    .page-container {
+        padding-inline: 30px;
+    }
+
+    .desktop-nav {
+        gap: 16px;
+        font-size: 16px;
+    }
+
+    .brand strong {
+        font-size: 22px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE HP
+========================================= */
+
+@media (max-width: 767px) {
+    body {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .page-container {
+        padding-inline: 18px;
+    }
+
+    .header-content {
+        min-height: 75px;
+        gap: 10px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand strong {
+        font-size: 20px;
+    }
+
+    .brand small {
+        font-size: 12px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .logout-button {
+        min-height: 39px;
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .page-intro {
+        margin-top: 22px;
+    }
+
+    .page-intro h1 {
+        font-size: 29px;
+    }
+
+    .page-intro p {
+        font-size: 16px;
+    }
+
+    .import-card,
+    .preview-card,
+    .info-card {
+        padding: 19px;
+        border-radius: 14px;
+    }
+
+    .card-heading,
+    .info-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .card-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 24px;
+    }
+
+    .card-heading h2,
+    .info-heading h2,
+    .preview-heading h2 {
+        font-size: 22px;
+    }
+
+    .card-heading p,
+    .info-heading p,
+    .preview-heading p {
+        font-size: 15px;
+    }
+
+    .upload-area {
+        padding: 17px;
+    }
+
+    .upload-area label {
+        font-size: 16px;
+    }
+
+    .upload-area input {
+        font-size: 14px;
+    }
+
+    .btn-primary {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 15px;
+        font-size: 16px;
+    }
+
+    .preview-statistics {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .stat-item {
+        padding: 15px;
+    }
+
+    .stat-item strong {
+        font-size: 30px;
+    }
+
+    .confirm-import-form {
+        display: block;
+    }
+
+    .info-card li {
+        font-size: 15px;
+    }
+
+    .dashboard-footer {
+        padding: 22px 16px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   HP BERLAYAR KECIL
+========================================= */
+
+@media (max-width: 360px) {
+    .page-container {
+        padding-inline: 12px;
+    }
+
+    .brand small {
+        font-size: 10px;
+    }
+
+    .brand strong {
+        font-size: 17px;
+    }
+
+    .logout-button {
+        padding-inline: 8px;
+    }
+
+    .page-intro h1 {
+        font-size: 25px;
+    }
+
+    .import-card,
+    .preview-card,
+    .info-card {
+        padding: 15px;
+    }
+
+    .card-heading h2,
+    .info-heading h2,
+    .preview-heading h2 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   PREFERENSI AKSESIBILITAS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

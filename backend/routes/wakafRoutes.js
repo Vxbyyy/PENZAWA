@@ -16,6 +16,8 @@ const {
 
 const uploadWakaf = require('../middleware/uploadWakaf');
 const uploadProfil = require('../middleware/uploadProfil');
+const uploadExcel = require('../middleware/uploadExcel');
+const ExcelJS = require('exceljs');
 
 const router = express.Router();
 
@@ -40,6 +42,245 @@ function parseList(value) {
     }
 }
 
+// =========================================
+// FUNGSI BANTU IMPORT EXCEL
+// =========================================
+
+function getExcelCellText(cell) {
+    const value = cell.value;
+
+    if (value === null || value === undefined) {
+        return '';
+    }
+
+    if (value instanceof Date) {
+        return value.toISOString().slice(0, 10);
+    }
+
+    if (typeof value === 'object') {
+        if (value.text) {
+            return String(value.text).trim();
+        }
+
+        if (Array.isArray(value.richText)) {
+            return value.richText.map(item => item.text || '').join('').trim();
+        }
+
+        if (value.result !== undefined) {
+            return String(value.result).trim();
+        }
+
+        return '';
+    }
+
+    return String(value).trim();
+}
+
+function normalizeExcelDate(value) {
+    if (!value) {
+        return null;
+    }
+
+    if (value instanceof Date && !Number.isNaN(value.getTime())) {
+        const year = value.getFullYear();
+        const month = String(value.getMonth() + 1).padStart(2, '0');
+        const day = String(value.getDate()).padStart(2, '0');
+
+        return `${year}-${month}-${day}`;
+    }
+
+    const text = String(value).trim();
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+        return text;
+    }
+
+    const match = text.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+
+    if (match) {
+        const day = match[1].padStart(2, '0');
+        const month = match[2].padStart(2, '0');
+        const year = match[3];
+
+        return `${year}-${month}-${day}`;
+    }
+
+    return null;
+}
+
+const EXCEL_HEADERS = [
+    'Nama Objek Wakaf',
+    'Jenis Objek',
+    'Deskripsi',
+    'Provinsi',
+    'Kabupaten/Kota',
+    'Kecamatan',
+    'Kelurahan',
+    'Alamat/Lokasi',
+    'Link Google Maps',
+    'Luas Tanah (m²)',
+    'Status Penggunaan',
+    'Peruntukan',
+    'Nama Wakif',
+    'Nama Nazhir',
+    'Status AIW',
+    'Nomor AIW',
+    'Tanggal AIW',
+    'Nomor Sertifikat',
+    'Status Sertifikat'
+];
+
+const EXCEL_OPTIONS = {
+    jenisObjek: [
+        'Masjid',
+        'Musala',
+        'Sekolah',
+        'Pesantren',
+        'Tanah Kosong',
+        'Pemakaman',
+        'Fasilitas Sosial',
+        'Lainnya'
+    ],
+    statusPenggunaan: [
+        'Sudah Digunakan',
+        'Belum Digunakan',
+        'Dalam Pembangunan'
+    ],
+    peruntukan: [
+        'Ibadah',
+        'Pendidikan',
+        'Kesehatan',
+        'Sosial',
+        'Ekonomi',
+        'Pemakaman',
+        'Produktif',
+        'Lainnya'
+    ],
+    statusAIW: [
+        'Sudah AIW',
+        'Belum Ada'
+    ],
+    statusSertifikat: [
+        'Sudah Bersertifikat',
+        'Dalam Proses',
+        'Belum Bersertifikat'
+    ]
+};
+
+// =========================================
+// MEMBACA DAN MEMVALIDASI DATA EXCEL
+// =========================================
+
+function validateExcelRow(row, rowNumber) {
+    const getValue = column => getExcelCellText(
+        row.getCell(column)
+    );
+
+    const data = {
+        nama_objek: getValue(1),
+        jenis_objek: getValue(2),
+        deskripsi: getValue(3),
+        provinsi: getValue(4),
+        kota: getValue(5),
+        kecamatan: getValue(6),
+        kelurahan: getValue(7),
+        lokasi: getValue(8),
+        link_maps: getValue(9),
+        luas_tanah: getValue(10),
+        status_penggunaan: getValue(11),
+        peruntukan: getValue(12),
+        nama_wakif: getValue(13),
+        nama_nazhir: getValue(14),
+        status_aiw: getValue(15),
+        nomor_aiw: getValue(16),
+        tanggal_aiw: normalizeExcelDate(
+            row.getCell(17).value
+        ),
+        nomor_sertifikat: getValue(18),
+        status_sertifikat: getValue(19)
+    };
+
+    const errors = [];
+
+    if (!data.nama_objek) {
+        errors.push('Nama objek wakaf wajib diisi.');
+    }
+
+    if (!data.lokasi) {
+        errors.push('Alamat/lokasi wajib diisi.');
+    }
+
+const luasText = String(data.luas_tanah)
+    .trim()
+    .replace(/\s/g, '');
+
+let luas = NaN;
+
+if (/^\d+(?:\.\d+)?$/.test(luasText)) {
+    luas = Number(luasText);
+} else if (/^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(luasText)) {
+    luas = Number(
+        luasText.replace(/\./g, '').replace(',', '.')
+    );
+} else if (/^\d+(?:,\d+)?$/.test(luasText)) {
+    luas = Number(luasText.replace(',', '.'));
+} else if (/^\d+,$/.test(luasText)) {
+    luas = Number(luasText.slice(0, -1));
+} else if (/^\d+\.\s+\d+$/.test(String(data.luas_tanah).trim())) {
+    luas = Number(
+        String(data.luas_tanah).replace(/\.\s+/g, '')
+    );
+}
+
+if (!Number.isFinite(luas) || luas <= 0) {
+    errors.push('Luas tanah wajib berupa angka lebih dari 0.');
+}
+
+    if (
+        data.jenis_objek &&
+        !EXCEL_OPTIONS.jenisObjek.includes(data.jenis_objek)
+    ) {
+        errors.push('Jenis objek tidak sesuai pilihan PENZAWA.');
+    }
+
+    if (
+        data.status_penggunaan &&
+        !EXCEL_OPTIONS.statusPenggunaan.includes(
+            data.status_penggunaan
+        )
+    ) {
+        errors.push('Status penggunaan tidak valid.');
+    }
+
+    if (
+        data.status_aiw &&
+        !EXCEL_OPTIONS.statusAIW.includes(data.status_aiw)
+    ) {
+        errors.push('Status AIW tidak valid.');
+    }
+
+    if (
+        data.status_sertifikat &&
+        !EXCEL_OPTIONS.statusSertifikat.includes(
+            data.status_sertifikat
+        )
+    ) {
+        errors.push('Status sertifikat tidak valid.');
+    }
+
+    return {
+        rowNumber,
+        data: {
+            ...data,
+            luas_tanah: luas
+        },
+        errors
+    };
+}
+
+function normalizeDuplicateKey(namaObjek, lokasi) {
+    return `${String(namaObjek || '').trim().toLowerCase()}|${String(lokasi || '').trim().toLowerCase()}`;
+}
 // =========================================
 // MEMASTIKAN AKUN ASLI SUDAH LOGIN
 // =========================================
@@ -1072,6 +1313,398 @@ router.post(
                 csrfToken: csrfToken(req),
                 success: '',
                 error: pesanError
+            });
+        }
+    }
+);
+
+// =========================================
+// HALAMAN IMPOR DATA WAKAF EXCEL
+// =========================================
+
+router.get(
+    '/admin/wakaf/impor',
+    requirePetugas,
+    (req, res) => {
+        return res.render('impor-wakaf', {
+            title: 'Impor Data Wakaf | PENZAWA',
+            user: req.user,
+            csrfToken: csrfToken(req),
+            preview: null,
+            error: '',
+            success: ''
+        });
+    }
+);
+
+
+// =========================================
+// PREVIEW IMPOR DATA WAKAF EXCEL
+// =========================================
+
+router.post(
+    '/admin/wakaf/impor/preview',
+    requirePetugas,
+    requireRealUser,
+    (req, res, next) => {
+        uploadExcel.single('fileExcel')(req, res, (err) => {
+            if (err) {
+                return res.status(400).render('impor-wakaf', {
+                    title: 'Impor Data Wakaf | PENZAWA',
+                    user: req.user,
+                    csrfToken: csrfToken(req),
+                    preview: null,
+                    error: err.message,
+                    success: ''
+                });
+            }
+
+            next();
+        });
+    },
+    verifyCsrf,
+    async (req, res) => {
+        try {
+            if (!req.file) {
+                return res.status(400).render('impor-wakaf', {
+                    title: 'Impor Data Wakaf | PENZAWA',
+                    user: req.user,
+                    csrfToken: csrfToken(req),
+                    preview: null,
+                    error: 'Silakan pilih file Excel terlebih dahulu.',
+                    success: ''
+                });
+            }
+
+            const workbook = new ExcelJS.Workbook();
+
+            await workbook.xlsx.load(req.file.buffer);
+
+            const worksheet =
+                workbook.getWorksheet('Data Objek Wakaf') ||
+                workbook.worksheets[0];
+
+            if (!worksheet) {
+                throw new Error('File Excel tidak memiliki lembar kerja.');
+            }
+
+            // Periksa nama dan urutan kolom
+            const uploadedHeaders = EXCEL_HEADERS.map((_, index) =>
+                getExcelCellText(
+                    worksheet.getRow(1).getCell(index + 1)
+                )
+            );
+
+            const headerValid = EXCEL_HEADERS.every(
+                (header, index) => uploadedHeaders[index] === header
+            );
+
+            if (!headerValid) {
+                throw new Error(
+                    'Format kolom Excel tidak sesuai template PENZAWA. Gunakan template resmi tanpa mengubah nama atau urutan kolom.'
+                );
+            }
+
+            const rows = [];
+            const duplicateKeys = new Set();
+
+            for (let rowNumber = 2; rowNumber <= worksheet.rowCount; rowNumber++) {
+                const row = worksheet.getRow(rowNumber);
+
+                const isEmpty = EXCEL_HEADERS.every((_, index) =>
+                    !getExcelCellText(row.getCell(index + 1))
+                );
+
+                if (isEmpty) {
+                    continue;
+                }
+
+                if (rows.length >= 100) {
+                    throw new Error(
+                        'Maksimal 100 baris data dapat diimpor dalam satu file.'
+                    );
+                }
+
+                const result = validateExcelRow(row, rowNumber);
+                const data = result.data;
+                const errors = result.errors;
+
+// Validasi peruntukan hanya jika diisi
+const daftarPeruntukan = data.peruntukan
+    .split(/[;,]/)
+    .map(item => item.trim())
+    .filter(Boolean);
+
+// Periksa pilihan peruntukan jika tersedia
+if (
+    daftarPeruntukan.some(
+        item => !EXCEL_OPTIONS.peruntukan.includes(item)
+    )
+) {
+    errors.push(
+        'Peruntukan harus sesuai pilihan PENZAWA.'
+    );
+}
+
+data.peruntukan = daftarPeruntukan;
+
+                // Periksa duplikasi dalam file yang sama
+                const duplicateKey = normalizeDuplicateKey(
+                    data.nama_objek,
+                    data.lokasi
+                );
+
+                if (duplicateKeys.has(duplicateKey)) {
+                    errors.push(
+                        'Data memiliki nama objek dan lokasi yang sama dengan baris lain dalam file.'
+                    );
+                } else {
+                    duplicateKeys.add(duplicateKey);
+                }
+
+                rows.push({
+                    rowNumber,
+                    data,
+                    errors
+                });
+            }
+
+            if (rows.length === 0) {
+                throw new Error(
+                    'Tidak ditemukan data untuk diimpor. Pastikan data dimulai dari baris kedua.'
+                );
+            }
+
+            const preview = {
+                rows,
+                totalRows: rows.length,
+                validRows: rows.filter(row => row.errors.length === 0).length,
+                invalidRows: rows.filter(row => row.errors.length > 0).length
+            };
+
+            // Simpan sementara di session, belum ke Firestore
+            req.session.excelImportPreview = {
+                createdAt: Date.now(),
+                rows
+            };
+
+            return res.render('impor-wakaf', {
+                title: 'Pratinjau Impor Data Wakaf | PENZAWA',
+                user: req.user,
+                csrfToken: csrfToken(req),
+                preview,
+                error: '',
+                success: ''
+            });
+
+        } catch (error) {
+            console.error('Kesalahan preview Excel:', error);
+
+            return res.status(400).render('impor-wakaf', {
+                title: 'Impor Data Wakaf | PENZAWA',
+                user: req.user,
+                csrfToken: csrfToken(req),
+                preview: null,
+                error: error.message || 'Gagal membaca file Excel.',
+                success: ''
+            });
+        }
+    }
+);
+
+router.post(
+    '/admin/wakaf/impor/konfirmasi',
+    requirePetugas,
+    requireRealUser,
+    verifyCsrf,
+    async (req, res) => {
+        try {
+            const importPreview = req.session.excelImportPreview;
+
+            if (!importPreview || !Array.isArray(importPreview.rows)) {
+                return res.status(400).render('impor-wakaf', {
+                    title: 'Impor Data Wakaf | PENZAWA',
+                    user: req.user,
+                    csrfToken: csrfToken(req),
+                    preview: null,
+                    error: 'Pratinjau impor tidak ditemukan. Silakan unggah ulang file Excel.',
+                    success: ''
+                });
+            }
+
+            // Pratinjau hanya berlaku selama 30 menit
+            const previewAge = Date.now() - importPreview.createdAt;
+
+            if (previewAge > 30 * 60 * 1000) {
+                delete req.session.excelImportPreview;
+
+                return res.status(400).render('impor-wakaf', {
+                    title: 'Impor Data Wakaf | PENZAWA',
+                    user: req.user,
+                    csrfToken: csrfToken(req),
+                    preview: null,
+                    error: 'Waktu pratinjau telah berakhir. Silakan unggah ulang file Excel.',
+                    success: ''
+                });
+            }
+
+            const rows = importPreview.rows;
+
+            if (rows.length === 0 || rows.length > 100) {
+                throw new Error('Jumlah data impor tidak valid.');
+            }
+
+            // Pastikan seluruh baris lolos validasi
+            const invalidRows = rows.filter(row => row.errors.length > 0);
+
+            if (invalidRows.length > 0) {
+                return res.status(400).render('impor-wakaf', {
+                    title: 'Pratinjau Impor Data Wakaf | PENZAWA',
+                    user: req.user,
+                    csrfToken: csrfToken(req),
+                    preview: {
+                        rows,
+                        totalRows: rows.length,
+                        validRows: rows.length - invalidRows.length,
+                        invalidRows: invalidRows.length
+                    },
+                    error: 'Data belum dapat disimpan karena masih terdapat baris yang tidak valid.',
+                    success: ''
+                });
+            }
+
+            // Periksa duplikasi dengan data yang sudah ada di Firestore
+            const existingSnapshot = await db
+                .collection('objek_wakaf')
+                .get();
+
+            const existingKeys = new Set();
+
+            existingSnapshot.forEach(doc => {
+                const data = doc.data();
+
+                existingKeys.add(
+                    normalizeDuplicateKey(data.nama_objek, data.lokasi)
+                );
+            });
+
+            let duplicateFound = false;
+
+            for (const row of rows) {
+                const key = normalizeDuplicateKey(
+                    row.data.nama_objek,
+                    row.data.lokasi
+                );
+
+                if (existingKeys.has(key)) {
+                    row.errors.push(
+                        'Objek dengan nama dan lokasi yang sama sudah terdaftar di PENZAWA.'
+                    );
+
+                    duplicateFound = true;
+                }
+
+                existingKeys.add(key);
+            }
+
+            if (duplicateFound) {
+                return res.status(409).render('impor-wakaf', {
+                    title: 'Pratinjau Impor Data Wakaf | PENZAWA',
+                    user: req.user,
+                    csrfToken: csrfToken(req),
+                    preview: {
+                        rows,
+                        totalRows: rows.length,
+                        validRows: rows.filter(row => row.errors.length === 0).length,
+                        invalidRows: rows.filter(row => row.errors.length > 0).length
+                    },
+                    error: 'Impor dibatalkan karena terdapat data yang sudah terdaftar. Periksa baris yang ditandai.',
+                    success: ''
+                });
+            }
+
+            // Siapkan batch penyimpanan Firestore
+            const batch = db.batch();
+            const collectionRef = db.collection('objek_wakaf');
+
+            for (const row of rows) {
+                const data = row.data;
+
+                const docRef = collectionRef.doc();
+
+let statusAIWDB = null;
+
+if (data.status_aiw === 'Sudah AIW') {
+    statusAIWDB = 'Sudah Ada';
+} else if (data.status_aiw === 'Belum Ada') {
+    statusAIWDB = 'Belum Ada';
+}
+                let statusSertifikatDB = null;
+
+                if (data.status_sertifikat === 'Sudah Bersertifikat') {
+                    statusSertifikatDB = 'Sudah Ada';
+                } else if (data.status_sertifikat === 'Dalam Proses') {
+                    statusSertifikatDB = 'Dalam Proses';
+                } else if (data.status_sertifikat === 'Belum Bersertifikat') {
+                    statusSertifikatDB = 'Belum Ada';
+                }
+
+                batch.set(docRef, {
+                    pengelola_id: req.user.id,
+                    nama_objek: data.nama_objek.trim(),
+                    jenis_objek: data.jenis_objek || null,
+                    deskripsi: data.deskripsi || null,
+                    provinsi: data.provinsi || null,
+                    kota: data.kota || null,
+                    kecamatan: data.kecamatan || null,
+                    kelurahan: data.kelurahan || null,
+                    lokasi: data.lokasi.trim(),
+                    link_maps: data.link_maps || null,
+                    luas_tanah: Number(data.luas_tanah),
+                    status_penggunaan: data.status_penggunaan || null,
+                    peruntukan: data.peruntukan || [],
+                    nomor_aiw: data.nomor_aiw || null,
+                    tanggal_aiw: data.tanggal_aiw || null,
+                    status_aiw: statusAIWDB,
+                    nomor_sertifikat: data.nomor_sertifikat || null,
+                    status_sertifikat: statusSertifikatDB,
+                    nama_wakif: data.nama_wakif || null,
+                    nama_nazhir: data.nama_nazhir || null,
+                    nama_ppaiw: null,
+                    foto_utama: null,
+                    foto_utama_public_id: null,
+                    galeri_foto: [],
+                    galeri_foto_public_ids: [],
+                    created_at: new Date(),
+                    updated_at: new Date()
+                });
+            }
+
+            await batch.commit();
+
+            const totalImported = rows.length;
+
+            delete req.session.excelImportPreview;
+
+            return res.render('impor-wakaf', {
+                title: 'Impor Data Wakaf | PENZAWA',
+                user: req.user,
+                csrfToken: csrfToken(req),
+                preview: null,
+                error: '',
+                success: `${totalImported} data objek wakaf berhasil diimpor ke PENZAWA.`
+            });
+
+        } catch (error) {
+            console.error('Kesalahan konfirmasi impor Excel:', error);
+
+            return res.status(500).render('impor-wakaf', {
+                title: 'Impor Data Wakaf | PENZAWA',
+                user: req.user,
+                csrfToken: csrfToken(req),
+                preview: null,
+                error: 'Terjadi kesalahan saat menyimpan data impor. Silakan periksa kembali dan coba lagi.',
+                success: ''
             });
         }
     }
